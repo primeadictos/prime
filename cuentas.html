@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuentas · Prime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dbff00;--ink:#111;--r:20px;--ease:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.3 Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column;align-items:center;
+  padding:max(18px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow-x:hidden}
+.logo{display:block;width:min(34vw,120px);height:auto;margin:0 auto;flex:none}
+.spacer{flex:1}
+.stack{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;max-height:100%}
+.card{border-radius:var(--r);overflow:hidden;transition:background .4s var(--ease)}
+.card.reg{background:#111;color:#fff}
+.card.in{background:rgba(0,0,0,.08);color:#111}
+.head{width:100%;height:52px;border:0;background:none;color:inherit;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.panel>div{min-height:0;overflow:hidden;opacity:0;transition:opacity .3s ease}
+.card.open .panel{grid-template-rows:1fr}
+.card.open .panel>div{opacity:1;transition:opacity .4s .12s ease}
+form{display:flex;flex-direction:column;gap:8px;padding:2px 12px 12px}
+.field{position:relative}
+input{width:100%;height:44px;border-radius:13px;border:1.5px solid transparent;padding:0 14px;font:500 16px Inter,system-ui,sans-serif;outline:none;transition:border-color .2s}
+.reg input{background:#262626;color:#fff}.reg input::placeholder{color:#8d8d8d}.reg input:focus{border-color:var(--bg)}
+.in input{background:rgba(255,255,255,.55);color:#111}.in input::placeholder{color:#6a7a00}.in input:focus{border-color:#111}
+.field input.pw{padding-right:44px}
+.eye{display:flex;align-items:center;justify-content:center;position:absolute;right:3px;top:3px;width:38px;height:38px;border:0;background:none;color:inherit;opacity:.6;cursor:pointer;}
+.go{height:44px;border:0;border-radius:13px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;margin-top:4px;transition:transform .15s,opacity .2s}
+.go:active{transform:scale(.98)}.go:disabled{opacity:.5}
+.reg .go{background:var(--bg);color:#111}.in .go{background:#111;color:#fff}
+.msg{min-height:0;font-size:14px;text-align:center;color:#ff7b7b}
+.in .msg{color:#a31515}.msg.ok{color:var(--bg)}.in .msg.ok{color:#1b5e20}
+.msg:empty{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<img class="logo" src="logo-prime.png" alt="Prime">
+<div class="spacer"></div>
+
+<main class="stack">
+  <section class="card reg" id="cReg">
+    <button class="head" id="hReg" type="button" aria-expanded="false" aria-controls="pReg">Crear cuenta</button>
+    <div class="panel" id="pReg"><div inert><form id="fReg" novalidate>
+      <input id="rNom" placeholder="Nombre" autocomplete="name">
+      <input id="rEm" type="email" placeholder="Correo electrónico" autocomplete="email" inputmode="email">
+      <div class="field"><input class="pw" id="rPw" type="password" placeholder="Contraseña (mín. 6)" autocomplete="new-password"><button class="eye" type="button" data-eye="rPw" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16" style="display:none"/></svg></button></div>
+      <input id="rPw2" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+      <div class="msg" id="mReg" role="status"></div>
+      <button class="go" id="gReg" type="submit">Crear cuenta</button>
+    </form></div></div>
+  </section>
+
+  <section class="card in" id="cIn">
+    <button class="head" id="hIn" type="button" aria-expanded="false" aria-controls="pIn">Iniciar sesión</button>
+    <div class="panel" id="pIn"><div inert><form id="fIn" novalidate>
+      <input id="iEm" type="email" placeholder="Correo electrónico" autocomplete="email" inputmode="email">
+      <div class="field"><input class="pw" id="iPw" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="eye" type="button" data-eye="iPw" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16" style="display:none"/></svg></button></div>
+      <div class="msg" id="mIn" role="status"></div>
+      <button class="go" id="gIn" type="submit">Entrar</button>
+    </form></div></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="cube-config.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  let db = null;
+  try {
+    db = supabase.createClient(window.CUBE_SUPABASE_URL, window.CUBE_SUPABASE_ANON_KEY);
+    db.auth.getSession().then(r => { if (r.data && r.data.session) location.replace('cube.html'); });
+  } catch (e) { console.warn('Supabase no configurado (cube-config.js).'); }
+
+  // ---- Estados: null | 'reg' | 'in' ----
+  const cards = { reg: ['cReg', 'hReg', 'pReg'], in: ['cIn', 'hIn', 'pIn'] };
+  let estado = null;
+  function abrir(k) {
+    estado = (estado === k) ? null : k;
+    for (const key in cards) {
+      const [c, h, p] = cards[key].map($), open = estado === key;
+      c.classList.toggle('open', open);
+      h.setAttribute('aria-expanded', open);
+      p.firstElementChild.inert = !open;
+    }
+  }
+  $('hReg').onclick = () => abrir('reg');
+  $('hIn').onclick = () => abrir('in');
+
+  document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => {
+    const p = $(b.dataset.eye), ver = p.type === 'password'; p.type = ver ? 'text' : 'password';
+    b.querySelector('.slash').style.display = ver ? '' : 'none'; b.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+
+  const say = (id, t, ok) => { const m = $(id); m.className = 'msg' + (ok ? ' ok' : ''); m.textContent = t; };
+  function traducir(m) {
+    m = String(m || '');
+    if (/invalid login/i.test(m)) return 'Correo o contraseña incorrectos.';
+    if (/already registered|already been/i.test(m)) return 'Ese correo ya tiene una cuenta.';
+    if (/password/i.test(m) && /6|short|least/i.test(m)) return 'La contraseña debe tener al menos 6 caracteres.';
+    if (/confirm/i.test(m)) return 'Confirma tu correo antes de entrar.';
+    if (/rate|too many/i.test(m)) return 'Demasiados intentos. Espera un momento.';
+    return 'No se pudo completar. Inténtalo de nuevo.';
+  }
+  const okMail = e => /^\S+@\S+\.\S+$/.test(e);
+
+  $('fReg').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nombre = $('rNom').value.trim(), email = $('rEm').value.trim(), password = $('rPw').value;
+    if (!nombre) return say('mReg', 'Escribe tu nombre.');
+    if (!okMail(email)) return say('mReg', 'Escribe un correo válido.');
+    if (password.length < 6) return say('mReg', 'La contraseña debe tener al menos 6 caracteres.');
+    if (password !== $('rPw2').value) return say('mReg', 'Las contraseñas no coinciden.');
+    if (!db) return say('mReg', 'Falta configurar Supabase.');
+    $('gReg').disabled = true; say('mReg', '');
+    try {
+      const { data, error } = await db.auth.signUp({ email, password, options: { data: { nombre, name: nombre, full_name: nombre } } });
+      if (error) throw error;
+      if (data.session) return location.replace('cube.html');
+      say('mReg', 'Listo. Revisa tu correo para verificar tu cuenta.', true);
+    } catch (x) { say('mReg', traducir(x.message)); }
+    $('gReg').disabled = false;
+  });
+
+  $('fIn').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('iEm').value.trim(), password = $('iPw').value;
+    if (!okMail(email)) return say('mIn', 'Escribe un correo válido.');
+    if (!password) return say('mIn', 'Escribe tu contraseña.');
+    if (!db) return say('mIn', 'Falta configurar Supabase.');
+    $('gIn').disabled = true; say('mIn', '');
+    try {
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      location.replace('cube.html');
+    } catch (x) { say('mIn', traducir(x.message)); }
+    $('gIn').disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
