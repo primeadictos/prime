@@ -2,16 +2,16 @@
 <html lang="es">
 <head>
 <script>/* Bloqueo de la portada hasta elegir perfil; sin sesión -> cuenta */
-(function(){try{if(sessionStorage.getItem('cube_perfil_ok'))return;document.documentElement.classList.add('pf-lock');var t=localStorage.getItem('cube_sesion_activa');if(!t){for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){t=1;break}}}if(!t)location.replace('cube-cuenta.html')}catch(e){}})();</script>
+(function(){try{if(sessionStorage.getItem('cube_perfil_ok'))return;document.documentElement.classList.add('pf-lock');var t=localStorage.getItem('cube_sesion_activa');if(!t){for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){t=1;break}}}if(!t)location.replace('cuentas.html')}catch(e){}})();</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Prime</title>
-<script src="cube-tema.js"></script>
+<script src="prime-tema.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/Parallax-Oficial/cube@main/cube-logo.png">
-<link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/Parallax-Oficial/cube@main/cube-logo.png">
+<link rel="apple-touch-icon" href="prime-favicon.png">
+<link rel="icon" type="image/png" href="prime-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1724,7 +1724,7 @@ function activarItemNav(idBtn) {   // el selector Inicio / Noticias marca la sec
   seg.querySelectorAll('.nb-op').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v ? 'true' : 'false'));
 }
 
-// Compatibilidad con los scripts externos (cube-listas.js, etc.): ganchos que existen en cube-home.html.
+// Compatibilidad con los scripts externos (prime-listas.js, etc.): ganchos que existen en cube-home.html.
 function iniciarAuto() { if (window.cubeHeroAuto) window.cubeHeroAuto(true); }
 function detenerAuto() { if (window.cubeHeroAuto) window.cubeHeroAuto(false); }
 window.catalogo = window.catalogo || [];
@@ -1755,7 +1755,7 @@ function cerrarModales() {
   iniciarAuto();
 }
 
-// Barra inferior: Inicio es esta página; Cube (el catálogo) vive en cube-home.html.
+// Barra inferior: Inicio es esta página; Prime (el catálogo) vive en cube-home.html.
 document.getElementById('navWallet').onclick = () => { cerrarModales(); };   // Inicio
 
 function abrirPerfilDesdeBoton() {
@@ -1941,14 +1941,14 @@ actualizarHeader();
       try {
         if ('serviceWorker' in navigator) {
           const reg = await navigator.serviceWorker.ready.catch(() => null);
-          if (reg && reg.showNotification) await reg.showNotification('Notificaciones de PRIME activadas', { body: 'Recibirás avisos compatibles con este dispositivo.', icon: 'cube-logo.png', badge: 'cube-logo.png' });
+          if (reg && reg.showNotification) await reg.showNotification('Notificaciones de PRIME activadas', { body: 'Recibirás avisos compatibles con este dispositivo.', icon: 'prime-favicon.png', badge: 'prime-favicon.png' });
           else new Notification('Notificaciones de PRIME activadas', { body: 'El permiso quedó habilitado.' });
         } else new Notification('Notificaciones de PRIME activadas', { body: 'El permiso quedó habilitado.' });
       } catch (err) { console.warn('No se pudo mostrar la notificación de prueba', err); }
     } else {
       est.pushEnabled = false;
       guardar(est);
-      // Desactivar aquí la preferencia; una suscripción push remota debe cancelarse en cube-push.js/backend.
+      // Desactivar aquí la preferencia; una suscripción push remota debe cancelarse en prime-push.js/backend.
     }
   });
   document.getElementById('irNotificaciones').onclick = abrirNotificaciones;
@@ -2008,9 +2008,9 @@ actualizarHeader();
   cargarCreditos();
   $('anio').textContent = new Date().getFullYear();
 
-  // ---- Los scripts externos (cube-listas.js, cube-historial.js) agregan opciones al panel de perfil; aquí se limpian las repetidas ----
+  // ---- Los scripts externos (prime-listas.js, prime-historial.js) agregan opciones al panel de perfil; aquí se limpian las repetidas ----
   const PROPIAS = ['irFavoritos', 'irNotificaciones', 'irPerfiles', 'btnSalir', 'irColecciones', 'irLogros', 'irSuscripcion', 'irPrivacidad'];
-  function ocultarCrearListaDelPerfil() {   // ahora solo oculta "Historial" (cube-historial.js lo agrega al perfil)
+  function ocultarCrearListaDelPerfil() {   // ahora solo oculta "Historial" (prime-historial.js lo agrega al perfil)
     document.querySelectorAll('#perfilModal .perfil-opciones > *').forEach(el => {
       if (PROPIAS.includes(el.id) || el.dataset.a) return;
       if (/historial|list[ao]/i.test((el.textContent || '') + ' ' + el.id + ' ' + el.className)) el.style.display = 'none';
@@ -2167,7 +2167,7 @@ sharks|Sharks|pv`.split('\n').forEach(l => {
   // La rareza depende de los precios, que llegan después: se repinta cuando cambian
   window.addEventListener('cube:inventario', () => { if (campo.value.trim()) filtrar(); });
 
-  // Las listas (Favoritos, cube-listas.js) reutilizan estas tarjetas y el catálogo.
+  // Las listas (Favoritos, prime-listas.js) reutilizan estas tarjetas y el catálogo.
   window.card = card;
   window.catalogo = catalogo;
 
@@ -2351,7 +2351,7 @@ window.cubeAbrirProfit = window.cubeAbrirObtener = function () { location.href =
 
 <!-- ================= SUPABASE INTEGRATION ================= -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="cube-config.js"></script>
+<script src="prime-config.js"></script>
 <script>
 (function () {
   const db = supabase.createClient(window.CUBE_SUPABASE_URL, window.CUBE_SUPABASE_ANON_KEY);
@@ -2394,7 +2394,7 @@ window.cubeAbrirProfit = window.cubeAbrirObtener = function () { location.href =
   };
 
   window.abrirModal = function (tipo) {
-    if (tipo === 'auth') { location.href = 'cube-cuenta.html'; return; }
+    if (tipo === 'auth') { location.href = 'cuentas.html'; return; }
     if (tipo === 'perfil') {
       const u = window.usuario();
       if (!u) return window.abrirModal('auth');
@@ -2413,7 +2413,8 @@ window.cubeAbrirProfit = window.cubeAbrirObtener = function () { location.href =
       document.body.classList.remove('perfil-abierto');
       localStorage.removeItem(KS);
       actualizarHeader();
-      await db.auth.signOut();
+      try { await db.auth.signOut(); } catch (e) {}
+      location.replace('cuentas.html');
     };
   }
 
@@ -2461,7 +2462,7 @@ window.cubeAbrirProfit = window.cubeAbrirObtener = function () { location.href =
             if ('serviceWorker' in navigator) {
               navigator.serviceWorker.ready.then(reg => reg.showNotification('Bienvenido a PRIME', {
                 body: 'Tu sesión está activa. Descubre noticias, programas y novedades.',
-                icon: 'cube-logo.png', badge: 'cube-logo.png'
+                icon: 'prime-favicon.png', badge: 'prime-favicon.png'
               })).catch(() => {});
             } else new Notification('Bienvenido a PRIME', { body: 'Tu sesión está activa. Descubre noticias, programas y novedades.' });
           }
@@ -2477,12 +2478,12 @@ window.cubeAbrirProfit = window.cubeAbrirObtener = function () { location.href =
   });
 })();
 </script>
-<script src="cube-username.js"></script>
-<script src="cube-listas.js"></script>
-<script src="cube-historial.js"></script>
-<script src="cube-config.js"></script>
+<script src="prime-username.js"></script>
+<script src="prime-listas.js"></script>
+<script src="prime-historial.js"></script>
+<script src="prime-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="cube-supabase.js"></script>
+<script src="prime-supabase.js"></script>
 <script>
 window.addEventListener('cube-wallet-accion', function (e) {
   if (e.detail && e.detail.accion === 'lotes') {
@@ -2831,7 +2832,7 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
     irFav.insertAdjacentElement('afterend', b);
     b.onclick = verMisListas;
   }
-  // Oculta cualquier otra opción de listas que agregue cube-listas.js, para no duplicar
+  // Oculta cualquier otra opción de listas que agregue prime-listas.js, para no duplicar
   const opc = document.querySelector('#perfilModal .perfil-opciones');
   const limpiar = () => document.querySelectorAll('#perfilModal .perfil-opciones > *').forEach(el => {
     if (el.id === 'irListas' || el.id === 'irFavoritos') return;
@@ -3083,9 +3084,9 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
   };
 })();
 </script>
-<script src="cube-push.js"></script>
-<script src="cube-noticias.js"></script>
-<script src="cube-difusion.js"></script>
+<script src="prime-push.js"></script>
+<script src="prime-noticias.js"></script>
+<script src="prime-difusion.js"></script>
 
 <script>
 /* ===== INICIO PLANO: hero, Sugerencias, Tus listas, Noticias y pestañas ===== */
@@ -3253,7 +3254,7 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
   window.actualizarHeader = function () { if (actBase2) actBase2.apply(this, arguments); pintarListas(); };
   pintarListas();
 
-  /* --- Noticias: vienen de Supabase (cube-noticias.js) --- */
+  /* --- Noticias: vienen de Supabase (prime-noticias.js) --- */
   let NOTICIAS = [];
   // miniatura de cada noticia (recta si está estable; con un pico si la altera; roja si amenaza con romperse)
   function miniatura(n) {
@@ -3415,7 +3416,7 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
   const MAS = I('<path d="M12 4v16M4 12h16"/>');
   const SIL = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="50" cy="36" r="14"/><path d="M20 92c0-19 13-30 30-30s30 11 30 30"/></svg>';
   const $ = id => document.getElementById(id);
-  const logo = '<div class="pf-logo">prime</div>';
+  const logo = '<div class="pf-logo"><img src="prime-logo.webp" alt="Prime" draggable="false"></div>';
   let cambio = false, gate = null, u = null, lista = [], modo = 'quien', acc = null, f = null, conf = null, pn = null, cr = null, pidio = false;
 
   const ini = p => (p.nombre || '').trim() ? esc(p.nombre.trim().charAt(0).toUpperCase()) : SIL;
@@ -3576,7 +3577,7 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
     vista();
   }
 
-  // Si hay sesión de Supabase guardada pero el perfil aún no cargó (o falló), se usa el usuario del token para no quedarse en negro ni entrar en bucle con cube-cuenta.html
+  // Si hay sesión de Supabase guardada pero el perfil aún no cargó (o falló), se usa el usuario del token para no quedarse en negro ni entrar en bucle con cuentas.html
   function respaldo() {
     try {
       for (let i = 0; i < localStorage.length; i++) {
@@ -3685,10 +3686,10 @@ body{font-family:var(--f-x);-webkit-font-smoothing:antialiased}
 .ch-solo .ch-info{padding-bottom:8cqw}
 .ch-desc{margin:0 0 2.6cqw;font:500 3.1cqw/1.3 var(--f-d);letter-spacing:.3em;text-transform:uppercase;color:var(--prime)}
 .ch-tit-txt{margin:0;max-width:100%;font:800 12.4cqw/.92 var(--f-t);letter-spacing:-.05em;text-transform:uppercase;color:var(--crema);text-wrap:balance}
-.ch-acc{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:6.2cqw;padding:0 2.6cqw 0 0}
+.ch-acc{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:6.2cqw;padding:0 3.8cqw 0 0}
 .ch-ver{display:flex;align-items:center;justify-content:center;height:13.4cqw;padding:0 9.5cqw;border-radius:99px;background:var(--crema);color:#0b0b14;font:500 3.5cqw/1 var(--f-d);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;transition:transform .15s}
 .ch-ver:active{transform:scale(.97)}
-.ch-add{width:9cqw;height:9cqw;flex:none;border-radius:0;display:grid;place-items:center;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--crema);transition:transform .15s,background .2s}
+.ch-add{width:6.6cqw;height:6.6cqw;flex:none;border-radius:0;display:grid;place-items:center;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--crema);transition:transform .15s,background .2s}
 .ch-add svg{width:100%;height:100%}
 .ch-add:active{transform:scale(.88)}
 .ch-ver:focus-visible,.ch-add:focus-visible,.ch-dot:focus-visible{outline:2px solid var(--prime);outline-offset:3px}
@@ -3720,6 +3721,8 @@ html,body,#home,#nuevoHome,.app,.hl-sec,.ch-hero,#genSecs{background:#000!import
 body:not(:is(.buscando,.en-lista,.en-cosas,.en-notif,.en-almacen,.en-profit,.en-enviar,.en-transf,.en-ventas,.en-caridad,.en-invertir,.en-grafico,.en-ops,.en-noticias,.perfil-abierto,.auth-abierto)){background:#000!important}
 :root{--bg-ref:linear-gradient(#000,#000);--bg-inv:linear-gradient(#000,#000)}
 html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-cosas,body.en-lista,body.en-noticias,#pfGate:not(.neg){background:#000!important}
+.pf-logo{font-size:0!important;line-height:0}
+.pf-logo img{display:block;height:calc(30 * var(--u,1px));min-height:30px;width:auto;max-width:none}
 </style>
 </body>
 </html>

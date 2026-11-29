@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuentas · Prime</title>
+<link rel="apple-touch-icon" href="prime-favicon.png">
+<link rel="icon" type="image/png" href="prime-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -68,15 +70,15 @@ input{width:100%;height:44px;border-radius:13px;border:1.5px solid transparent;p
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="cube-config.js"></script>
+<script src="prime-config.js"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
   let db = null;
   try {
     db = supabase.createClient(window.CUBE_SUPABASE_URL, window.CUBE_SUPABASE_ANON_KEY);
-    db.auth.getSession().then(r => { if (r.data && r.data.session) location.replace('cube.html'); });
-  } catch (e) { console.warn('Supabase no configurado (cube-config.js).'); }
+    db.auth.getSession().then(r => { if (r.data && r.data.session) location.replace('prime.html'); });
+  } catch (e) { console.warn('Supabase no configurado (prime-config.js).'); }
 
   // ---- Estados: null | 'reg' | 'in' ----
   const cards = { reg: ['cReg', 'hReg', 'pReg'], in: ['cIn', 'hIn', 'pIn'] };
@@ -125,7 +127,7 @@ input{width:100%;height:44px;border-radius:13px;border:1.5px solid transparent;p
     try {
       const { data, error } = await db.auth.signUp({ email, password, options: { data: { username: nombre, nombre, name: nombre, full_name: nombre } } });
       if (error) throw error;
-      if (data.session) return location.replace('cube.html');
+      if (data.session) return location.replace('prime.html');
       say('mReg', 'Listo. Revisa tu correo para verificar tu cuenta.', true);
     } catch (x) { console.error(x); say('mReg', traducir(x.message)); }
     $('gReg').disabled = false;
@@ -141,7 +143,7 @@ input{width:100%;height:44px;border-radius:13px;border:1.5px solid transparent;p
     try {
       const { error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      location.replace('cube.html');
+      location.replace('prime.html');
     } catch (x) { say('mIn', traducir(x.message)); }
     $('gIn').disabled = false;
   });
