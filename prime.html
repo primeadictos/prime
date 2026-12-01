@@ -93,19 +93,19 @@
   
   
   
-  .hero-item{cursor:pointer;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  
   .hero{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;background:var(--tarjeta);overflow:hidden}
   
   
   
-  .hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:5px;color:var(--texto-suave);font-size:.84rem}
-  .hero-meta i{font-style:normal;opacity:.6}
+  
+  
   .clasif{display:inline-block;padding:1px 7px;border:1px solid var(--texto-suave);border-radius:6px;color:var(--tinta);font-size:.7rem;font-weight:600;letter-spacing:.3px}
-  .rareza{display:inline-block;margin-top:9px;padding:3px 12px;border-radius:999px;font-size:.74rem;font-weight:600;line-height:1.4}
-  .rareza.comun{background:#FFD60A;color:#0A0A0A}
-  .rareza.raro{background:#E5484D;color:#fff}
-  .rareza.extraordinario{background:#8B5CF6;color:#fff}
-  .rareza.legendario{background:#D4A72C;color:#0A0A0A}
+  
+  
+  
+  
+  
   .dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
   
   
@@ -193,11 +193,11 @@
   #buscar h2{font-weight:700;font-size:clamp(1.3rem,5.6vw,1.9rem);margin:30px 0 18px 4px;letter-spacing:-.2px;color:var(--texto)}
   #buscar .sin-resultados{margin-left:4px}
   #buscar .grilla{margin-top:0;gap:22px 4vw;padding:0 8px}
-  .res-card{min-width:0;cursor:pointer}
-  .res-card .portada{border-radius:20px}
-  .res-tit{margin-top:10px;font-size:1rem;font-weight:500;line-height:1.2;color:var(--texto);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .res-card .hero-meta{margin-top:3px;font-size:.88rem;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
-  .res-card .rareza{margin-top:8px;padding:4px 14px;font-size:.78rem}
+  
+  
+  
+  
+  
   .tags{position:absolute;bottom:8px;right:8px;z-index:2;display:flex;flex-direction:row;align-items:center;gap:4px}
   .badge{background:var(--fondo);color:var(--acento);font-size:clamp(.45rem,1.8vw,.58rem);font-weight:600;letter-spacing:.3px;padding:3px 7px;border-radius:999px}
   .premium{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;font-size:clamp(.38rem,1.5vw,.5rem);line-height:1.5;background:var(--texto);color:var(--negro)}
@@ -302,20 +302,19 @@
   
   
 
-  /* ===== Secciones bajo los heroes (Continuar viendo y por capítulos) ===== */
-  .secs{margin-top:34px}
   
   
   
   
   
-  .sec-card{flex:0 0 clamp(150px,44vw,215px);min-width:0;display:flex;flex-direction:column;justify-content:flex-start;align-self:flex-start;text-align:left;scroll-snap-align:start;color:var(--texto)}
   
   
   
   
   
-  .sec-card:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:14px}
+  
+  
+  
   
   
   
@@ -333,8 +332,8 @@
   .v-sheet{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.66)}
   .v-sheet[hidden]{display:none}
   .v-card{width:100%;max-width:340px;background:var(--panel);border-radius:22px;padding:14px 14px 16px}
-  .v-cover{aspect-ratio:16/8.5;border-radius:14px;overflow:hidden;background:var(--fondo)}
-  .v-cover img{width:100%;height:100%;object-fit:cover;display:block}
+  
+  
   .v-card-t{font-weight:600;font-size:1rem;margin:12px 4px 0;text-align:center}
   .v-nota{color:var(--texto-suave);font-size:.74rem;line-height:1.45;text-align:center;min-height:3em;margin:6px 2px 12px}
   .v-acc{display:flex;gap:10px}
@@ -344,17 +343,17 @@
   #grilla .portada,#listaGrilla .portada{cursor:pointer}
 
   /* ===== Panel de historia: portada, título, info, sinopsis y botón ===== */
-  #tSheet .v-card{max-height:90vh;overflow-y:auto}
-  .t-titulo{margin:14px 2px 0;font-weight:700;font-size:1.15rem;line-height:1.15;color:var(--texto);text-align:left}
-  #tMeta{margin:6px 2px 0}
-  .t-sinopsis{margin:12px 2px 0;color:var(--texto-suave);font-size:.85rem;line-height:1.55;text-align:left}
-  #tCuerpo .v-acc{align-items:stretch;margin-top:18px}
+  
+  
+  
+  
+  
   .b-pri,.b-sec{flex:1}
   .b-pri{background:var(--verde);color:var(--negro)}
   .b-sec{background:var(--fondo);color:var(--texto)}
   .b-pri:disabled{opacity:.4;cursor:default}
   #rCuerpo .v-acc{margin-top:14px}
-  #rCuerpo .v-cover{margin-top:10px}
+  
 
   /* ===== Sistema de listas ===== */
   .ls-input{width:100%;margin:14px 0 4px;padding:13px 14px;border-radius:14px;background:var(--fondo);color:var(--texto);font:inherit;font-size:.95rem;border:2px solid transparent;outline:none}
@@ -1082,7 +1081,7 @@ body.en-cosas #cosas{display:block}
 
 /* ===== Tarjetas (carruseles) compartidas ===== */
 
-#buscar .res-card .portada{border-radius:7px}
+
 
 .cs-mas{position:absolute;top:6px;right:6px;z-index:4;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .12s,background .15s}
 .cs-mas:active{transform:scale(.88)}
@@ -1100,11 +1099,11 @@ body.en-cosas #cosas{display:block}
 #buscar .buscador:focus-within{outline:1.5px solid rgba(255,255,255,.55)}
 .cs-sec h2{font:700 clamp(1.1rem,5vw,1.4rem)/1.2 var(--f-t);color:#fff;margin:34px 0 16px;letter-spacing:0}
 #buscar h2#tituloBuscar{font:700 clamp(1.1rem,5vw,1.4rem)/1.2 var(--f-t);margin:30px 0 16px;color:#fff}
-#buscar:not(.con-q) #tituloBuscar,#buscar:not(.con-q) #grilla,#buscar:not(.con-q) #sinResultados{display:none}
+#buscar:not(.con-q) #grilla{display:none}
 #buscar.con-q #csFilas{display:none}
-#buscar .res-tit{color:#fff;font-weight:600}
-#buscar .hero-meta,#buscar .sin-resultados{color:#a3a8ad}
-#buscar .res-card{position:relative}
+
+#buscar .sin-resultados{color:#a3a8ad}
+
 #buscar .grilla{padding:0}
 
 /* ===== Mis cosas ===== */
@@ -1166,7 +1165,7 @@ body.en-cosas #cosas{display:block}
 .cs-hoja .cs-acc #csNueva{font-size:.76rem;padding:0 8px}
 .cs-it{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font:500 .95rem var(--f-x);color:#fff}
 #buscar .grilla{grid-template-columns:1fr;gap:0}
-#buscar .res-card{padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
+
 
 /* ===== Animaciones de interacción ===== */
 @keyframes csEntra{from{opacity:0;transform:translateY(12px)}}
@@ -1213,15 +1212,15 @@ body.en-cosas #cosas{display:block}
 #buscar .buscador:focus-within{background:#262b2f}
 #buscar .bs-lupa{transition:transform .2s}
 #buscar .buscador:focus-within .bs-lupa{transform:scale(1.08)}
-#buscar .res-card{animation:csEntra .32s cubic-bezier(.2,.8,.2,1) both;transition:background .15s}
-#buscar .res-card:nth-child(2){animation-delay:.04s}#buscar .res-card:nth-child(3){animation-delay:.08s}#buscar .res-card:nth-child(4){animation-delay:.12s}#buscar .res-card:nth-child(5){animation-delay:.16s}#buscar .res-card:nth-child(n+6){animation-delay:.2s}
-#buscar .res-card:active{background:rgba(255,255,255,.05)}
+
+
+
 /* barra inferior */
 .tb-b svg{transition:transform .15s ease}
 .tb-b:active svg{transform:scale(.82)}
 .tb-b[aria-current="page"] svg{animation:csIcono .35s ease}
 @media (prefers-reduced-motion:reduce){
-  #csPanel>*,.cs-lista,.cs-it,#csModal,.cs-hoja,.cs-op .cs-chk,.cs-inp,.cs-err,.ch-add svg,#buscar .res-card,.tb-b svg,.cs-tabs button::after{animation:none!important}
+  #csPanel>*,.cs-lista,.cs-it,#csModal,.cs-hoja,.cs-op .cs-chk,.cs-inp,.cs-err,.ch-add svg,.tb-b svg,.cs-tabs button::after{animation:none!important}
   .cs-nl,.cs-b1,.cs-b2,.cs-op,.cs-del,.ch-add,.tb-b svg{transition:none!important}
 }
 </style>
@@ -1253,24 +1252,29 @@ body.en-cosas #cosas{display:block}
       <div class="ch-dots" id="chDots"></div>
     </section>
 
-    <section class="av-sec" aria-label="Avistamientos">
-      <h2 class="nh-h av-h">Avistamientos</h2>
-      <div class="av-track"><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Ratman</span></div><div class="av-info"><p class="ch-desc">Avistamientos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="ratman.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Cigueñon</span></div><div class="av-info"><p class="ch-desc">Avistamientos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="ciguenon.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Frogman</span></div><div class="av-info"><p class="ch-desc">Avistamientos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="frogman.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article></div>
+   
+    <section class="pt-sec" aria-label="Avistamientos" data-n="Avistamientos">
+      <h2 class="nh-h pt-h">Avistamientos</h2>
+      <div class="pt-row"><div class="pt-c" data-img="ratman.webp" data-alt="Ratman"><img class="pt-img" data-f="ratman.webp" alt="Ratman" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="el-ciguenon.webp" data-alt="El Cigüeñon"><img class="pt-img" data-f="el-ciguenon.webp" alt="El Cigüeñon" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="frogman.webp" data-alt="Frogman"><img class="pt-img" data-f="frogman.webp" alt="Frogman" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="bigfoot-2.webp" data-alt="Bigfoot"><img class="pt-img" data-f="bigfoot-2.webp" alt="Bigfoot" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="moby-dick-profundo.webp" data-alt="Moby Dick"><img class="pt-img" data-f="moby-dick-profundo.webp" alt="Moby Dick" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div></div>
+      <div class="pt-info" hidden><p class="ch-desc"></p><h3 class="pt-tit">titular</h3><p class="pt-txt">texto de la noticia</p></div>
     </section>
 
-    <section class="av-sec" aria-label="Noticias express">
-      <h2 class="nh-h av-h">Noticias express</h2>
-      <div class="av-track"><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"></div><div class="av-info"><p class="ch-desc">Noticias express</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="express-1.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"></div><div class="av-info"><p class="ch-desc">Noticias express</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="express-2.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"></div><div class="av-info"><p class="ch-desc">Noticias express</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="express-3.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article></div>
+    <section class="pt-sec" aria-label="Noticias express" data-n="Noticias express">
+      <h2 class="nh-h pt-h">Noticias express</h2>
+      <div class="pt-row"><div class="pt-c" data-img="las-entrevistas.webp" data-alt="Las Entrevistas"><img class="pt-img" data-f="las-entrevistas.webp" alt="Las Entrevistas" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="la-familia-rani.webp" data-alt="La Familia Rani"><img class="pt-img" data-f="la-familia-rani.webp" alt="La Familia Rani" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="menem.webp" data-alt="Menem"><img class="pt-img" data-f="menem.webp" alt="Menem" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="golem.webp" data-alt="Golem"><img class="pt-img" data-f="golem.webp" alt="Golem" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="ultimate.webp" data-alt="Ultimate"><img class="pt-img" data-f="ultimate.webp" alt="Ultimate" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div></div>
+      <div class="pt-info" hidden><p class="ch-desc"></p><h3 class="pt-tit">titular</h3><p class="pt-txt">texto de la noticia</p></div>
     </section>
 
-    <section class="av-sec" aria-label="Personajes insólitos">
-      <h2 class="nh-h av-h">Personajes insólitos</h2>
-      <div class="av-track"><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Oso negro</span></div><div class="av-info"><p class="ch-desc">Personajes insólitos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="oso-negro.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">The Great</span></div><div class="av-info"><p class="ch-desc">Personajes insólitos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="the-great.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Metalosis</span></div><div class="av-info"><p class="ch-desc">Personajes insólitos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="metalosis.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article></div>
+    <section class="pt-sec" aria-label="Personajes insólitos" data-n="Personajes insólitos">
+      <h2 class="nh-h pt-h">Personajes insólitos</h2>
+      <div class="pt-row"><div class="pt-c" data-img="oso-negro.webp" data-alt="Oso Negro"><img class="pt-img" data-f="oso-negro.webp" alt="Oso Negro" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="the-great.webp" data-alt="The Great"><img class="pt-img" data-f="the-great.webp" alt="The Great" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="metalosis-maligna.webp" data-alt="Metalosis"><img class="pt-img" data-f="metalosis-maligna.webp" alt="Metalosis" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="divina-comedia.webp" data-alt="Divina Comedia"><img class="pt-img" data-f="divina-comedia.webp" alt="Divina Comedia" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="mama-dogs.webp" data-alt="Mama Dogs"><img class="pt-img" data-f="mama-dogs.webp" alt="Mama Dogs" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div></div>
+      <div class="pt-info" hidden><p class="ch-desc"></p><h3 class="pt-tit">titular</h3><p class="pt-txt">texto de la noticia</p></div>
     </section>
 
-    <section class="av-sec" aria-label="Delincuencia">
-      <h2 class="nh-h av-h">Delincuencia</h2>
-      <div class="av-track"><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Club de Clubes</span></div><div class="av-info"><p class="ch-desc">Delincuencia</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="club-de-clubes.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Club de Clubes 2</span></div><div class="av-info"><p class="ch-desc">Delincuencia</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="club-de-clubes-2.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><div class="av-foto"><img class="av-img" src="ratman.webp" alt="" draggable="false" loading="lazy"><span class="av-tag">Club de Clubes 3</span></div><div class="av-info"><p class="ch-desc">Delincuencia</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="club-de-clubes-3.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article></div>
+    <section class="pt-sec" aria-label="Delincuencia" data-n="Delincuencia">
+      <h2 class="nh-h pt-h">Delincuencia</h2>
+      <div class="pt-row"><div class="pt-c" data-img="el-club-de-clubes.webp" data-alt="Club de Clubes"><img class="pt-img" data-f="el-club-de-clubes.webp" alt="Club de Clubes" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="el-club-de-clubes-2.webp" data-alt="Club de Clubes 2"><img class="pt-img" data-f="el-club-de-clubes-2.webp" alt="Club de Clubes 2" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="el-club-de-clubes-3.webp" data-alt="Club de Clubes 3"><img class="pt-img" data-f="el-club-de-clubes-3.webp" alt="Club de Clubes 3" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="los-sapos.webp" data-alt="Los Sapos"><img class="pt-img" data-f="los-sapos.webp" alt="Los Sapos" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div><div class="pt-c" data-img="imputables.webp" data-alt="Imputables"><img class="pt-img" data-f="imputables.webp" alt="Imputables" draggable="false" loading="lazy"><button class="pt-mas" type="button" aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19.5" r="2"/></svg></button></div></div>
+      <div class="pt-info" hidden><p class="ch-desc"></p><h3 class="pt-tit">titular</h3><p class="pt-txt">texto de la noticia</p></div>
     </section>
 
   </main>
@@ -1290,9 +1294,6 @@ body.en-cosas #cosas{display:block}
     <input id="campoBuscar" type="search" placeholder="Encuentra noticias..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar noticias">
   </div>
   <div id="csFilas"></div>
-  <h2 id="tituloBuscar">Resultados de búsqueda</h2>
-  <div class="grilla" id="grilla"></div>
-  <p class="sin-resultados" id="sinResultados">Sin resultados.</p>
 </section>
 
 <!-- NOTICIAS -->
@@ -1398,16 +1399,6 @@ body.en-cosas #cosas{display:block}
   <p class="sin-resultados" id="notifVacia" hidden>No tienes notificaciones.</p>
 </section>
 
-<!-- NOTICIA · INFO -->
-<div class="v-sheet" id="tSheet" hidden>
-  <div class="v-card" role="dialog" aria-modal="true" aria-label="Noticia">
-    <div class="v-cover"><img id="tImg" alt=""></div>
-    <p class="t-titulo" id="tTitulo"></p>
-    <div class="hero-meta" id="tMeta"></div>
-    <p class="t-sinopsis" id="tSinopsis"></p>
-    <div id="tCuerpo"></div>
-  </div>
-</div>
 <!-- HOJA GENÉRICA: compra de lote y resultados -->
 <div class="v-sheet" id="rSheet" hidden>
   <div class="v-card" role="dialog" aria-modal="true" aria-label="Aviso">
@@ -1961,9 +1952,7 @@ sharks|Sharks|pv`.split('\n').forEach(l => {
   const normal  = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const compacto = t => normal(t).replace(/[^a-z0-9]/g, '');
 
-  const grilla = document.getElementById('grilla');
   const campo = document.getElementById('campoBuscar');
-  const sinResultados = document.getElementById('sinResultados');
   const escB = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Datos que se muestran bajo cada resultado. Para completarlos: META['archivo.webp'] = { clasif, genero, caps, claves }
@@ -1978,30 +1967,6 @@ sharks|Sharks|pv`.split('\n').forEach(l => {
   const NOM_R = { comun: 'Común', raro: 'Raro', extraordinario: 'Extraordinario', legendario: 'Legendario' };
   const rarezaDe = img => (window.cubeRareza ? window.cubeRareza(img) : 'comun');
   const buscables = catalogo.filter(p => !p.pronto && !p.v);
-
-  function tarjetaResultado(p) {
-    const m = meta(p.img);
-    return `<div class="res-card" data-id="${p.img}"><p class="res-tit">${escB(p.alt)}</p>
-      <div class="hero-meta"><span class="clasif">${escB(m.clasif)}</span><i>•</i><span>${escB(m.genero || 'Género')}</span><i>•</i><span>${escB(m.caps)} cap</span></div></div>`;
-  }
-
-  function filtrar() {
-    const q = normal(campo.value), qc = compacto(campo.value);
-    if (!q) { grilla.innerHTML = ''; sinResultados.hidden = false; return; }
-    const palabras = q.split(/\s+/);
-    const res = buscables.filter(p => {
-      const m = meta(p.img);
-      const pajar = normal([p.alt, m.genero, m.clasif, m.claves].join(' '));
-      return palabras.every(w => pajar.includes(w)) || (qc && compacto(p.alt).includes(qc));
-    });
-    grilla.innerHTML = res.map(tarjetaResultado).join('');
-    sinResultados.hidden = res.length > 0;
-  }
-  campo.addEventListener('input', filtrar);
-  campo.addEventListener('keydown', e => { if (e.key === 'Enter') { filtrar(); campo.blur(); } });
-  document.getElementById('btnLupa').onclick = () => { filtrar(); campo.blur(); };
-  // La rareza depende de los precios, que llegan después: se repinta cuando cambian
-  window.addEventListener('cube:inventario', () => { if (campo.value.trim()) filtrar(); });
 
   // Las listas (Favoritos, prime-listas.js) reutilizan estas tarjetas y el catálogo.
   window.card = card;
@@ -2029,7 +1994,6 @@ sharks|Sharks|pv`.split('\n').forEach(l => {
   const MAX_COPIAS = 3;
   const cant = img => inv.get(img) || 0;
   const total = img => cant(img) + (pend.get(img) || 0);   // las copias en venta cuentan para el límite
-  let actual = null;
 
   const sesion = () => { const u = window.usuario && window.usuario(); return u && u.supa ? u : null; };
   // Precio de cada historia (créditos). Tiene prioridad sobre la tabla historias_vendibles.
@@ -2081,7 +2045,6 @@ sharks|Sharks|pv`.split('\n').forEach(l => {
       } catch (e) { console.warn('No se pudo cargar el inventario', e); }
     }
     window.dispatchEvent(new Event('cube:inventario'));
-    if (actual && !$('tSheet').hidden) pintar();
   }
   window.cubeInv = {
     tiene: img => cant(img) > 0, cantidad: cant, total, MAX: MAX_COPIAS,
@@ -2090,62 +2053,6 @@ sharks|Sharks|pv`.split('\n').forEach(l => {
     lista: () => Array.from(inv.keys()), recargar, precio
   };
   window.addEventListener('cube:usuario-listo', () => { cargarPrecios().then(recargar); });
-
-  // ---- Panel de la historia: portada, título, info y sinopsis ----
-  // Datos por defecto para todas las historias; cuando estén definidos, agregar aquí por archivo:
-  // INFO['bigfoot-2.webp'] = { clasif: 'PG13', genero: 'Acción', anio: 2026, sinopsis: '...' };
-  const INFO_DEF = { clasif: 'PG', genero: 'Género', anio: 'Año', sinopsis: 'Sinopsis' };
-  const INFO = {};
-  const escT = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-  function pintar() {
-    const img = actual, d = Object.assign({}, INFO_DEF, INFO[img]);
-    $('tImg').src = IMG_BASE + img;
-    $('tImg').alt = titulo(img);
-    $('tTitulo').textContent = titulo(img);
-    $('tMeta').innerHTML = `<span class="clasif">${escT(d.clasif)}</span><i>•</i><span>${escT(d.genero)}</span><i>•</i><span>${escT(d.anio)}</span>`;
-    $('tSinopsis').textContent = d.sinopsis;
-    const izq = cant(img) > 0
-      ? '<button class="b-sec" type="button" data-t="ver">Ver ahora</button>'
-      : '<button class="b-sec" type="button" data-t="cerrar">Cancelar</button>';
-    $('tCuerpo').innerHTML = `<div class="v-acc">${izq}<button class="b-pri" type="button" data-t="profit">Obtener</button></div><button class="b-sec" type="button" data-t="lista" style="width:100%;flex:none;margin-top:10px">Guardar en una lista</button>`;
-  }
-  function abrir(img) {
-    actual = img;
-    pintar();
-    $('tSheet').hidden = false;
-  }
-  function cerrar() { $('tSheet').hidden = true; actual = null; }
-
-  window.cubeVerAhora = img => { actual = img; verAhora(); };
-  function verAhora() {
-    const img = actual;
-    const ev = new CustomEvent('cube-ver-historia', { detail: { img }, cancelable: true });
-    if (typeof window.abrirHistoria === 'function') { window.abrirHistoria(img); return; }
-    if (window.dispatchEvent(ev)) aviso('La lectura estará disponible muy pronto.');
-  }
-
-  $('tCuerpo').addEventListener('click', e => {
-    const b = e.target.closest('[data-t]');
-    if (!b) return;
-    if (b.dataset.t === 'cerrar') cerrar();
-    else if (b.dataset.t === 'ver') verAhora();
-    else if (b.dataset.t === 'lista') { if (window.cubeListas) window.cubeListas.guardar(actual); }
-    else if (b.dataset.t === 'profit') {
-      cerrar();
-      if (!sesion()) { window.abrirModal('auth'); return; }
-      location.href = 'cube-obtener.html';   // misma pantalla que "Upgrade"
-    }
-  });
-  $('tSheet').addEventListener('click', e => { if (e.target === $('tSheet')) cerrar(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tSheet').hidden) cerrar(); });
-
-  // Cualquier portada de Buscar o Favoritos abre el panel (salvo Próximamente y Premium)
-  document.addEventListener('click', e => {
-    const el = e.target.closest('#grilla .res-card, #listaGrilla .portada, .secs .sec-card, #heroTrack .hero-item');
-    if (!el || !el.dataset.id || !esVendible(el.dataset.id)) return;
-    abrir(el.dataset.id);
-  });
 })();
 
 </script>
@@ -3459,7 +3366,7 @@ body{font-family:var(--f-x);-webkit-font-smoothing:antialiased}
 @media (prefers-reduced-motion:reduce){.ch-dot.on i{animation:none;width:100%}}
 /* Tipografía general */
 .nh-h{font-family:var(--f-t);font-weight:700;letter-spacing:-.03em}
-.hero-meta,.res-card .hero-meta,.clasif,.notif-cuerpo small{font-family:var(--f-d);letter-spacing:.02em}
+.clasif,.notif-cuerpo small{font-family:var(--f-d);letter-spacing:.02em}
 .pie-cols h4,.pie-legal p,.pie-enlaces a,.pie-cols a{font-family:var(--f-x);letter-spacing:normal}
 .pie-cols h4{font-weight:600}
 .pie-legal .desc{color:var(--texto-suave)}
@@ -3477,30 +3384,72 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
 .pf-logo img{display:block;height:calc(30 * var(--u,1px));min-height:30px;width:auto;max-width:none}
 </style>
 <style id="avistamientos">
-.av-sec{margin-top:8cqw;background:#000}
-.av-h{padding:0 6.4cqw;font-size:5.2cqw;color:var(--crema)}
-.av-track{display:flex;gap:3.6cqw;margin-top:4cqw;padding:0 6.4cqw 2cqw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6.4cqw;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.av-track::-webkit-scrollbar{display:none}
-.av-card{display:flex;flex-direction:column;flex:0 0 84cqw;aspect-ratio:1/1;border-radius:7cqw;overflow:hidden;background:#151515;scroll-snap-align:start;scroll-snap-stop:always}
-.av-foto{position:relative;flex:0 0 58%;overflow:hidden;border-bottom:.35cqw solid rgba(245,241,232,.16);background:#000}
-.av-tag{position:absolute;left:3.4cqw;top:3.4cqw;z-index:1;padding:1.6cqw 3.2cqw;border-radius:99px;background:rgba(21,21,21,.88);border:.3cqw solid rgba(245,241,232,.22);font:500 2.5cqw/1 var(--f-d);letter-spacing:.18em;text-transform:uppercase;color:var(--crema)}
-.av-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;-webkit-user-drag:none;user-select:none}
-.av-info{flex:1;min-height:0;display:flex;flex-direction:column;align-items:flex-start;padding:3cqw 5.2cqw 3.4cqw;background:#151515;overflow:hidden}
-.av-info .ch-desc{margin:0 0 1.2cqw;font-size:2.4cqw}
-.av-tit{margin:0;max-width:100%;font:800 4.8cqw/.98 var(--f-t);letter-spacing:-.04em;text-transform:uppercase;color:var(--crema);text-wrap:balance}
-.av-txt{margin:1.4cqw 0 0;font:400 3.1cqw/1.3 var(--f-x);color:rgba(245,241,232,.86);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.av-acc{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding:0 1.4cqw 0 0}
-.av-ver{height:8.2cqw;padding:0 5.6cqw;font-size:2.5cqw}
-.av-add{width:5.2cqw;height:5.2cqw}
+.pt-sec{margin-top:8cqw;background:#000}
+.pt-h{padding:0 6.4cqw;font-size:5.2cqw;color:var(--crema)}
+.pt-row{display:flex;gap:3.2cqw;margin-top:3.6cqw;padding:1cqw 6.4cqw 1.4cqw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6.4cqw;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pt-row::-webkit-scrollbar{display:none}
+.pt-c{position:relative;flex:0 0 66cqw;aspect-ratio:15.5/9;border-radius:1.8cqw;overflow:hidden;background:#151515;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+.pt-c::after{content:"";position:absolute;inset:0;border-radius:inherit;border:.35cqw solid rgba(255,255,255,0);pointer-events:none;transition:border-color .15s}
+.pt-c.on::after{border-color:rgba(255,255,255,.24)}
+.pt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.pt-sin{position:absolute;inset:0;display:grid;place-items:center;padding:4cqw;text-align:center;font:600 4cqw/1.2 var(--f-t);color:var(--crema)}
+.pt-mas{position:absolute;top:1.2cqw;right:1.2cqw;z-index:2;width:8cqw;height:8cqw;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 0 1.4cqw rgba(0,0,0,.7))}
+.pt-mas svg{width:4.6cqw;height:4.6cqw}
+.pt-info{padding:4cqw 6.4cqw 0;animation:ptIn .22s ease both}
+.pt-info[hidden]{display:none}
+.pt-info .ch-desc{margin:0 0 1.8cqw;font-size:2.7cqw}
+.pt-tit{margin:0;font:800 6.4cqw/.98 var(--f-t);letter-spacing:-.04em;text-transform:uppercase;color:var(--crema);text-wrap:balance}
+.pt-txt{margin:2.4cqw 0 0;font:400 3.5cqw/1.45 var(--f-x);color:rgba(245,241,232,.86)}
+@keyframes ptIn{from{opacity:0;transform:translateY(-1.4cqw)}to{opacity:1;transform:none}}
+.pt-hoja{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:ptFade .18s ease both}
+.pt-hoja[hidden]{display:none}
+.pt-panel{width:100%;max-width:480px;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#151515;animation:ptUp .24s cubic-bezier(.2,.8,.2,1) both}
+.pt-grip{width:38px;height:4px;margin:0 auto 8px;border-radius:99px;background:rgba(255,255,255,.22)}
+.pt-op{display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:0 24px;font:500 1rem var(--f-x);color:#f5f1e8;text-align:left}
+.pt-op svg{width:24px;height:24px;flex:none}
+.pt-op:active{background:rgba(255,255,255,.06)}
+@keyframes ptUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes ptFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pt-panel,.pt-hoja,.pt-info{animation:none}}
 </style>
+<div class="pt-hoja" id="ptHoja" hidden><div class="pt-panel" role="dialog" aria-modal="true" aria-label="Opciones"><div class="pt-grip"></div>
+<button class="pt-op" type="button" data-o="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>Agregarlo a una lista</button>
+<button class="pt-op" type="button" data-o="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6 17.6 6.4"/></svg>No recomendarme</button></div></div>
 <script>
 (function(){
-  document.querySelectorAll('.av-track').forEach(function(t){
-    t.addEventListener('click',function(e){
-      if(e.target.closest('.av-ver')){var n=document.getElementById('navNoticias'); if(n) n.click();}
-      else{var a=e.target.closest('.av-add'); if(a&&window.cubeCosas) window.cubeCosas.selector(a.dataset.img);}
+  var hoja=document.getElementById('ptHoja'), act=null;
+  var src=function(f){return window.cubeSrc?window.cubeSrc(f):'https://cdn.jsdelivr.net/gh/Parallax-Oficial/cube@main/'+f;};
+  document.querySelectorAll('.pt-img').forEach(function(im){
+    im.src=src(im.dataset.f);
+    im.onerror=function(){var p=im.parentNode; im.remove(); var d=document.createElement('span'); d.className='pt-sin'; d.textContent=p.dataset.alt; p.insertBefore(d,p.firstChild);};
+  });
+  function cerrar(){hoja.hidden=true; act=null;}
+  document.querySelectorAll('.pt-sec').forEach(function(sec){
+    var info=sec.querySelector('.pt-info');
+    sec.addEventListener('click',function(e){
+      var c=e.target.closest('.pt-c'); if(!c) return;
+      if(e.target.closest('.pt-mas')){act=c; hoja.hidden=false; return;}
+      var ya=c.classList.contains('on');
+      sec.querySelectorAll('.pt-c.on').forEach(function(x){x.classList.remove('on');});
+      if(ya){info.hidden=true; return;}
+      c.classList.add('on');
+      info.querySelector('.ch-desc').textContent=sec.dataset.n;
+      info.hidden=false; info.style.animation='none'; void info.offsetWidth; info.style.animation='';
     });
   });
+  hoja.addEventListener('click',function(e){
+    if(e.target===hoja){cerrar(); return;}
+    var o=e.target.closest('[data-o]'); if(!o||!act) return;
+    var c=act, img=c.dataset.img; cerrar();
+    if(o.dataset.o==='lista'){ if(window.cubeCosas) window.cubeCosas.selector(img); }
+    else{
+      var sec=c.closest('.pt-sec'), info=sec.querySelector('.pt-info');
+      if(c.classList.contains('on')) info.hidden=true;
+      c.remove();
+      if(window.cubeAviso) window.cubeAviso('Listo, no te lo recomendaremos.');
+    }
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!hoja.hidden) cerrar();});
 })();
 </script>
 </body>
