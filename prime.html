@@ -1425,6 +1425,11 @@ body.en-cosas #cosas{display:block}
       <div class="ch-dots" id="chDots"></div>
     </section>
 
+    <section class="av-sec" id="avSec" aria-label="Avistamientos">
+      <h2 class="nh-h av-h">Avistamientos</h2>
+      <div class="av-track" id="avTrack"><article class="av-card"><img class="av-img" src="avistamiento.webp" alt="" draggable="false" loading="lazy"><div class="av-fade"></div><div class="av-info"><p class="ch-desc">Avistamientos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="avistamiento.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><img class="av-img" src="avistamiento.webp" alt="" draggable="false" loading="lazy"><div class="av-fade"></div><div class="av-info"><p class="ch-desc">Avistamientos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="avistamiento.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article><article class="av-card"><img class="av-img" src="avistamiento.webp" alt="" draggable="false" loading="lazy"><div class="av-fade"></div><div class="av-info"><p class="ch-desc">Avistamientos</p><h3 class="av-tit">titular</h3><p class="av-txt">texto de la noticia</p><div class="av-acc"><button class="ch-ver av-ver" type="button">Ver noticia</button><button class="ch-add av-add" type="button" data-img="avistamiento.webp" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article></div>
+    </section>
+
     <div id="genSecs"></div>
 
     <section class="hl-sec" aria-label="Tus listas">
@@ -3724,5 +3729,30 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
 .pf-logo{font-size:0!important;line-height:0}
 .pf-logo img{display:block;height:calc(30 * var(--u,1px));min-height:30px;width:auto;max-width:none}
 </style>
+<style id="avistamientos">
+.av-sec{margin-top:8cqw;background:#000}
+.av-h{padding:0 6.4cqw;font-size:5.2cqw;color:var(--crema)}
+.av-track{display:flex;gap:3.6cqw;margin-top:4cqw;padding:0 6.4cqw 2cqw;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6.4cqw;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.av-track::-webkit-scrollbar{display:none}
+.av-card{position:relative;flex:0 0 84cqw;aspect-ratio:1/1;border-radius:7cqw;overflow:hidden;background:#0b0b14;scroll-snap-align:start;scroll-snap-stop:always}
+.av-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.av-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.92) 82%,#000 100%);pointer-events:none}
+.av-info{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;padding:0 5.4cqw 5.4cqw}
+.av-info .ch-desc{margin:0 0 1.8cqw;font-size:2.7cqw}
+.av-tit{margin:0;max-width:100%;font:800 7.2cqw/.98 var(--f-t);letter-spacing:-.04em;text-transform:uppercase;color:var(--crema);text-wrap:balance}
+.av-txt{margin:2.2cqw 0 0;font:400 3.4cqw/1.4 var(--f-x);color:rgba(245,241,232,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.av-acc{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:4cqw;padding:0 1.4cqw 0 0}
+.av-ver{height:10.6cqw;padding:0 7cqw;font-size:2.9cqw}
+.av-add{width:6cqw;height:6cqw}
+</style>
+<script>
+(function(){
+  var t=document.getElementById('avTrack'); if(!t) return;
+  t.addEventListener('click',function(e){
+    if(e.target.closest('.av-ver')){var n=document.getElementById('navNoticias'); if(n) n.click();}
+    else{var a=e.target.closest('.av-add'); if(a&&window.cubeCosas) window.cubeCosas.selector(a.dataset.img);}
+  });
+})();
+</script>
 </body>
 </html>
