@@ -1252,6 +1252,9 @@ body.en-cosas #cosas{display:block}
       <div class="ch-dots" id="chDots"></div>
     </section>
 
+    <h2 class="fd-h">Noticias del día</h2>
+    <section class="fd" id="chFeed" aria-label="Noticias del día"></section>
+
 
 
 
@@ -3447,6 +3450,78 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
     }
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!hoja.hidden) cerrar();});
+})();
+</script>
+<style id="feed-estilos">
+/* ===== Feed de noticias bajo los heros ===== */
+.fd-h{margin:9cqw 0 0;padding:0 6.4cqw;font:700 5.6cqw/1.2 'Poppins',var(--f-t);letter-spacing:-.01em;color:#fff;background:#000}
+.fd{padding:4cqw 4.5cqw 4cqw;display:flex;flex-direction:column;gap:5cqw;background:#000}
+.fd-c{--fb:#140b04;--fh:30;--fs:50;position:relative;overflow:hidden;border-radius:8.4cqw;background:var(--fb);font-family:'Poppins',var(--f-x);transition:background-color .4s}
+.fd-im{position:relative;aspect-ratio:1/1.02;overflow:hidden;background:var(--fb)}
+.fd-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;-webkit-user-drag:none;user-select:none}
+.fd-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,var(--fb) 70%,transparent) 76%,var(--fb) 100%)}
+.fd-glow{position:absolute;left:0;right:0;top:62cqw;height:60cqw;background:radial-gradient(70% 60% at 50% 0%,hsla(var(--fh),var(--fs),48%,.24) 0%,transparent 100%);pointer-events:none}
+.fd-in{position:relative;margin-top:-13cqw;padding:0 6.2cqw 5.4cqw}
+.fd-t{margin:0;font:700 7cqw/1.15 'Poppins',var(--f-t);letter-spacing:-.01em;color:#fff}
+.fd-k{margin:2.6cqw 0 0;font:400 3.9cqw/1.3 'Poppins',var(--f-x);color:hsl(var(--fh),14%,60%)}
+.fd-p{margin:4.6cqw 0 0;font:400 4.1cqw/1.5 'Poppins',var(--f-x);color:hsl(var(--fh),24%,88%)}
+.fd-p .fd-mas{display:inline;padding:0;min-height:0;font:inherit;color:hsl(var(--fh),72%,62%)}
+.fd-p .fd-ext{display:block;margin-top:2.4cqw}
+.fd-ext[hidden]{display:none}
+.fd-ac{display:flex;gap:7cqw;align-items:center;margin-top:5.4cqw}
+.fd-ac button{display:flex;align-items:center;gap:2cqw;min-height:44px;font:500 3.4cqw 'Poppins',var(--f-x);color:hsl(var(--fh),30%,90%)}
+.fd-ac span{display:grid;place-items:center;background:none}
+.fd-ac svg{width:5.4cqw;min-width:20px;height:auto;display:block}
+.fd-c.fd-out{animation:fdOut .3s ease both}
+@keyframes fdOut{to{opacity:0;transform:scale(.96)}}
+</style>
+<script>
+(function(){
+  var cont=document.getElementById('chFeed'); if(!cont) return;
+  var CDN='https://cdn.jsdelivr.net/gh/Parallax-Oficial/cube@main/';
+  var src=function(f){return window.cubeSrc?window.cubeSrc(f):CDN+f;};
+  var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  /* Para sumar noticias, agrega otro objeto: img, alt, titular, cat, texto, mas (texto extra al tocar "leer más...") */
+  var FEED=[
+    {img:'ratman.webp',alt:'Ratman',titular:'Ratman reaparece en los túneles del metro',cat:'Avistamientos',texto:'Testigos aseguran haber visto a una figura encapuchada de rostro dorado moverse entre las vías poco después de la medianoche. Las autoridades no han confirmado nada.',mas:'Texto de la noticia. Texto de la noticia. Texto de la noticia.'},
+    {img:'el-ciguenon.webp',alt:'El Cigüeñon',titular:'Titular',cat:'Avistamientos',texto:'Texto de la noticia',mas:'Texto de la noticia. Texto de la noticia.'},
+    {img:'oso-negro.webp',alt:'Oso Negro',titular:'Titular',cat:'Personajes insólitos',texto:'Texto de la noticia',mas:'Texto de la noticia. Texto de la noticia.'},
+    {img:'the-great.webp',alt:'The Great',titular:'Titular',cat:'Personajes insólitos',texto:'Texto de la noticia',mas:'Texto de la noticia. Texto de la noticia.'}
+  ];
+  var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
+  var NO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6 17.6 6.4"/></svg>';
+  cont.innerHTML=FEED.map(function(n,i){return '<article class="fd-c" data-i="'+i+'"><div class="fd-im"><img alt="'+esc(n.alt)+'" draggable="false" loading="lazy"></div><div class="fd-glow"></div><div class="fd-in"><h2 class="fd-t">'+esc(n.titular)+'</h2><p class="fd-k">'+esc(n.cat)+'</p><p class="fd-p">'+esc(n.texto)+' <button class="fd-mas" type="button">leer más...</button><span class="fd-ext" hidden>'+esc(n.mas||'')+'</span></p><div class="fd-ac"><button type="button" data-a="lista"><span>'+PLUS+'</span>Agregar a lista</button><button type="button" data-a="no"><span>'+NO+'</span>No recomendar</button></div></div></article>';}).join('');
+
+  /* El color del fondo y del degradado sale de la propia imagen */
+  function tinte(img,card){
+    try{
+      var c=document.createElement('canvas'); c.width=c.height=24;
+      var x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,24,24);
+      var d=x.getImageData(0,0,24,24).data, r=0,g=0,b=0,w=0;
+      for(var p=0;p<d.length;p+=4){var mx=Math.max(d[p],d[p+1],d[p+2]),mn=Math.min(d[p],d[p+1],d[p+2]),sat=(mx-mn)/(mx||1),lum=mx/255,k=.05+sat*lum;r+=d[p]*k;g+=d[p+1]*k;b+=d[p+2]*k;w+=k;}
+      r/=w;g/=w;b/=w; var mx2=Math.max(r,g,b)/255,mn2=Math.min(r,g,b)/255,dl=mx2-mn2,h=0;
+      if(dl){ if(mx2===r/255)h=((g-b)/255/dl)%6; else if(mx2===g/255)h=(b-r)/255/dl+2; else h=(r-g)/255/dl+4; h*=60; if(h<0)h+=360; }
+      var s=mx2?dl/mx2:0, S=Math.round(Math.min(70,Math.max(18,s*85)));
+      card.style.setProperty('--fh',Math.round(h)); card.style.setProperty('--fs',S+'%');
+      card.style.setProperty('--fb','hsl('+Math.round(h)+','+Math.round(Math.min(60,S))+'%,7%)');
+    }catch(e){}
+  }
+  cont.querySelectorAll('.fd-c').forEach(function(card){
+    var n=FEED[+card.dataset.i], im=card.querySelector('img');
+    im.crossOrigin='anonymous';
+    im.onload=function(){tinte(im,card);};
+    im.onerror=function(){ if(im.crossOrigin){im.crossOrigin=null; im.src=src(n.img);} else im.style.display='none'; };
+    im.src=src(n.img);
+  });
+  cont.addEventListener('click',function(e){
+    var card=e.target.closest('.fd-c'); if(!card) return;
+    var n=FEED[+card.dataset.i];
+    var m=e.target.closest('.fd-mas');
+    if(m){ var ex=card.querySelector('.fd-ext'); ex.hidden=!ex.hidden; m.textContent=ex.hidden?'leer más...':'leer menos'; return; }
+    var a=e.target.closest('[data-a]'); if(!a) return;
+    if(a.dataset.a==='lista'){ if(window.cubeCosas) window.cubeCosas.selector(n.img); }
+    else{ card.classList.add('fd-out'); setTimeout(function(){card.remove();},300); if(window.cubeAviso) window.cubeAviso('Listo, no te lo recomendaremos.'); }
+  });
 })();
 </script>
 </body>
