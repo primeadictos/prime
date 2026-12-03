@@ -2844,7 +2844,7 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
     // Para sumar más destacados, agrega otro objeto con el mismo formato (w = ancho opcional del título, y = desplazamiento vertical opcional de la imagen): cambian solos cada 5 s.
   ];
   const trk = $('chTrack'), dots = $('chDots');
-  trk.innerHTML = HERO.map(h => `<article class="ch-slide"><img class="ch-img" src="${IMG_BASE}${h.img}"${h.y ? ` style="transform:translateY(${h.y})"` : ''} alt="" draggable="false" fetchpriority="high" onerror="this.style.display='none'"><div class="ch-fade"></div><div class="ch-info"><h2 class="ch-tit-txt">${esc(h.alt)}</h2><p class="ch-desc">${esc(h.genero)}</p><p class="ch-news" hidden>${esc(h.texto || 'Texto de la noticia')}</p><div class="ch-acc"><button class="ch-ver" type="button">Ver noticia</button><button class="ch-add" type="button" data-img="${h.img}" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></div></article>`).join('');
+  trk.innerHTML = HERO.map(h => `<article class="ch-slide"><img class="ch-img" src="${IMG_BASE}${h.img}"${h.y ? ` style="transform:translateY(${h.y})"` : ''} alt="" draggable="false" fetchpriority="high" onerror="this.style.display='none'"><div class="ch-fade"></div><div class="ch-info"><div class="ch-txt"><h2 class="ch-tit-txt">${esc(h.alt)}</h2><p class="ch-desc">${esc(h.genero)}</p><p class="ch-news" hidden>${esc(h.texto || 'Texto de la noticia')}</p></div><button class="ch-add" type="button" data-img="${h.img}" aria-label="Guardar noticia en una lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg></button></div></article>`).join('');
   $('chHero').classList.toggle('ch-solo', HERO.length < 2);
   dots.innerHTML = HERO.length > 1 ? HERO.map((_, i) => `<button class="ch-dot" type="button" data-i="${i}" aria-label="Destacado ${i + 1}"><i></i></button>`).join('') : '';
   const slides = [...trk.children];
@@ -3345,8 +3345,11 @@ body{font-family:var(--f-x);-webkit-font-smoothing:antialiased}
 .ch-desc{margin:2.4cqw 0 0;font:400 3.9cqw/1.3 var(--f-x);letter-spacing:.01em;text-transform:none;color:rgba(255,255,255,.68)}
 .ch-news{margin:2.6cqw 0 0;max-width:100%;font:400 3.6cqw/1.45 var(--f-x);color:rgba(255,255,255,.88);animation:ptIn .22s ease both}
 .ch-news[hidden]{display:none}
+.ch-info{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:4cqw}
+.ch-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.ch-info .ch-add{margin:0 0 .6cqw}
 .ch-tit-txt{margin:0;max-width:100%;font:800 12.4cqw/.92 var(--f-t);letter-spacing:-.05em;text-transform:uppercase;color:var(--crema);text-wrap:balance}
-.ch-acc{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:6.2cqw;padding:0 3.8cqw 0 0}
+.ch-acc{display:flex;align-items:center;justify-content:flex-end;width:100%;margin-top:6.2cqw;padding:0 3.8cqw 0 0}
 .ch-ver{display:flex;align-items:center;justify-content:center;height:13.4cqw;padding:0 9.5cqw;border-radius:99px;background:var(--crema);color:#0b0b14;font:500 3.5cqw/1 var(--f-d);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;transition:transform .15s}
 .ch-ver:active{transform:scale(.97)}
 .ch-add{width:6.6cqw;height:6.6cqw;flex:none;border-radius:0;display:grid;place-items:center;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--crema);transition:transform .15s,background .2s}
@@ -3458,9 +3461,8 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
 .fd{padding:4cqw 4.5cqw 4cqw;display:flex;flex-direction:column;gap:5cqw;background:#000}
 .fd-c{--fb:#140b04;--fh:30;--fs:50;position:relative;overflow:hidden;border-radius:8.4cqw;background:var(--fb);font-family:'Poppins',var(--f-x);transition:background-color .4s}
 .fd-im{position:relative;aspect-ratio:1/1.02;overflow:hidden;background:var(--fb)}
-.fd-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;-webkit-user-drag:none;user-select:none}
-.fd-im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,var(--fb) 70%,transparent) 76%,var(--fb) 100%)}
-.fd-glow{position:absolute;left:0;right:0;top:62cqw;height:60cqw;background:radial-gradient(70% 60% at 50% 0%,hsla(var(--fh),var(--fs),48%,.24) 0%,transparent 100%);pointer-events:none}
+.fd-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 14%);display:block;-webkit-user-drag:none;user-select:none}
+.fd-im::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:62%;background:linear-gradient(180deg,hsla(var(--fh),var(--fs),7%,0) 0%,hsla(var(--fh),var(--fs),7%,.08) 18%,hsla(var(--fh),var(--fs),7%,.28) 38%,hsla(var(--fh),var(--fs),7%,.58) 58%,hsla(var(--fh),var(--fs),7%,.84) 78%,var(--fb) 100%)}
 .fd-in{position:relative;margin-top:-13cqw;padding:0 6.2cqw 5.4cqw}
 .fd-t{margin:0;font:700 7cqw/1.15 'Poppins',var(--f-t);letter-spacing:-.01em;color:#fff}
 .fd-k{margin:2.6cqw 0 0;font:400 3.9cqw/1.3 'Poppins',var(--f-x);color:hsl(var(--fh),14%,60%)}
@@ -3483,14 +3485,14 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
   var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   /* Para sumar noticias, agrega otro objeto: img, alt, titular, cat, texto, mas (texto extra al tocar "leer más...") */
   var FEED=[
-    {img:'ratman.webp',alt:'Ratman',titular:'Ratman reaparece en los túneles del metro',cat:'Avistamientos',texto:'Testigos aseguran haber visto a una figura encapuchada de rostro dorado moverse entre las vías poco después de la medianoche. Las autoridades no han confirmado nada.',mas:'Texto de la noticia. Texto de la noticia. Texto de la noticia.'},
+    {img:'ratman.webp',alt:'Ratman',pos:'100% 30%',titular:'Ratman reaparece en los túneles del metro',cat:'Avistamientos',texto:'Testigos aseguran haber visto a una figura encapuchada de rostro dorado moverse entre las vías poco después de la medianoche. Las autoridades no han confirmado nada.',mas:'Texto de la noticia. Texto de la noticia. Texto de la noticia.'},
     {img:'el-ciguenon.webp',alt:'El Cigüeñon',titular:'Titular',cat:'Avistamientos',texto:'Texto de la noticia',mas:'Texto de la noticia. Texto de la noticia.'},
     {img:'oso-negro.webp',alt:'Oso Negro',titular:'Titular',cat:'Personajes insólitos',texto:'Texto de la noticia',mas:'Texto de la noticia. Texto de la noticia.'},
     {img:'the-great.webp',alt:'The Great',titular:'Titular',cat:'Personajes insólitos',texto:'Texto de la noticia',mas:'Texto de la noticia. Texto de la noticia.'}
   ];
   var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
   var NO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6 17.6 6.4"/></svg>';
-  cont.innerHTML=FEED.map(function(n,i){return '<article class="fd-c" data-i="'+i+'"><div class="fd-im"><img alt="'+esc(n.alt)+'" draggable="false" loading="lazy"></div><div class="fd-glow"></div><div class="fd-in"><h2 class="fd-t">'+esc(n.titular)+'</h2><p class="fd-k">'+esc(n.cat)+'</p><p class="fd-p">'+esc(n.texto)+' <button class="fd-mas" type="button">leer más...</button><span class="fd-ext" hidden>'+esc(n.mas||'')+'</span></p><div class="fd-ac"><button type="button" data-a="lista"><span>'+PLUS+'</span>Agregar a lista</button><button type="button" data-a="no"><span>'+NO+'</span>No recomendar</button></div></div></article>';}).join('');
+  cont.innerHTML=FEED.map(function(n,i){return '<article class="fd-c" data-i="'+i+'"><div class="fd-im"'+(n.pos?' style="--pos:'+n.pos+'"':'')+'><img alt="'+esc(n.alt)+'" draggable="false" loading="lazy"></div><div class="fd-in"><h2 class="fd-t">'+esc(n.titular)+'</h2><p class="fd-k">'+esc(n.cat)+'</p><p class="fd-p">'+esc(n.texto)+' <button class="fd-mas" type="button">leer más...</button><span class="fd-ext" hidden>'+esc(n.mas||'')+'</span></p><div class="fd-ac"><button type="button" data-a="lista"><span>'+PLUS+'</span>Agregar a lista</button><button type="button" data-a="no"><span>'+NO+'</span>No recomendar</button></div></div></article>';}).join('');
 
   /* El color del fondo y del degradado sale de la propia imagen */
   function tinte(img,card){
