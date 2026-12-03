@@ -1224,6 +1224,7 @@ body.en-cosas #cosas{display:block}
   .cs-nl,.cs-b1,.cs-b2,.cs-op,.cs-del,.ch-add,.tb-b svg{transition:none!important}
 }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Saira+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3456,51 +3457,83 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
 })();
 </script>
 <style id="feed-estilos">
+/* ===== Fuentes: titular = TT Octosquares Compressed · descripción = Questrial ===== */
+@font-face{font-family:'TT Octosquares Compressed';font-weight:700;font-style:normal;src:local('TT Octosquares Compressed Bold'),local('TTOctosquaresCompressed-Bold'),url('TT-Octosquares-Compressed-Bold.woff2') format('woff2'),url('TT-Octosquares-Compressed-Bold.ttf') format('truetype')}
+@font-face{font-family:'TT Octosquares Compressed';font-weight:700;font-style:italic;src:local('TT Octosquares Compressed Bold Italic'),local('TTOctosquaresCompressed-BoldItalic'),url('TT-Octosquares-Compressed-BoldItalic.woff2') format('woff2'),url('TT-Octosquares-Compressed-BoldItalic.ttf') format('truetype')}
+:root,:root[data-tema]{--f-oct:'TT Octosquares Compressed','Saira Extra Condensed','Arial Narrow',Impact,sans-serif;--f-qs:'Questrial','Hanken Grotesk',system-ui,sans-serif}
+/* Heros */
+.ch-tit-txt{font-family:var(--f-oct);font-weight:700;font-size:15.5cqw;line-height:.9;letter-spacing:0;color:#fff}
+.ch-desc{font-family:var(--f-qs);font-weight:400}
+
 /* ===== Feed de noticias bajo los heros ===== */
 .fd-h{margin:9cqw 0 0;padding:0 6.4cqw;font:700 5.2cqw/1.2 'Poppins',var(--f-t);letter-spacing:-.01em;color:#fff;background:#000}
 .fd{padding:4cqw 6cqw 4cqw;display:flex;flex-direction:column;gap:5cqw;background:#000}
-.fd-c{--fb:#151515;position:relative;overflow:hidden;border-radius:7.4cqw;background:var(--fb);font-family:'Poppins',var(--f-x)}
-.fd-im{position:relative;aspect-ratio:1/.9;overflow:hidden;background:var(--fb)}
-.fd-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 14%);display:block;-webkit-user-drag:none;user-select:none}
-.fd-im::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:62%;background:linear-gradient(180deg,rgba(21,21,21,0) 0%,rgba(21,21,21,.08) 18%,rgba(21,21,21,.28) 38%,rgba(21,21,21,.58) 58%,rgba(21,21,21,.84) 78%,#151515 100%)}
-.fd-in{position:relative;margin-top:-11cqw;padding:0 5.4cqw 4.4cqw}
-.fd-t{margin:0;font:700 5.6cqw/1.15 'Poppins',var(--f-t);letter-spacing:-.01em;color:#fff}
-.fd-k{margin:2cqw 0 0;font:400 3.1cqw/1.3 'Poppins',var(--f-x);color:#8c8c8c}
-.fd-p{margin:3.4cqw 0 0;font:400 3.3cqw/1.5 'Poppins',var(--f-x);color:#d4d4d4}
-.fd-p .fd-mas{color:#dbff00}
-.fd-ac{display:flex;gap:6cqw;align-items:center;margin-top:4cqw}
-.fd-ac button{display:flex;align-items:center;gap:1.8cqw;min-height:44px;font:500 3cqw 'Poppins',var(--f-x);color:#e6e6e6}
-.fd-ac span{display:grid;place-items:center;background:none}
-.fd-ac svg{width:4.8cqw;min-width:18px;height:auto;display:block}
-.fd-c.fd-out{animation:fdOut .3s ease both}
-@keyframes fdOut{to{opacity:0;transform:scale(.96)}}
+.fd-c{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:6cqw;background:#151515;border:1px solid rgba(255,255,255,.15)}
+.fd-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%);display:block;-webkit-user-drag:none;user-select:none}
+.fd-c::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,rgba(21,21,21,0) 0%,rgba(21,21,21,.12) 22%,rgba(21,21,21,.45) 46%,rgba(21,21,21,.82) 70%,#151515 92%)}
+.fd-in{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 5cqw 6.4cqw;text-align:center}
+.fd-k{margin:0;font:400 4cqw/1.2 var(--f-qs);letter-spacing:.01em;text-transform:uppercase;color:#dbff00}
+.fd-t{margin:1.8cqw 0 0;font:700 9cqw/1 var(--f-oct);letter-spacing:0;text-transform:uppercase;color:#fff}
+.fd-t span{display:block;white-space:nowrap}
+.fd-t b{font-weight:700;color:#dbff00}
+.fd-mas3{position:absolute;top:2.4cqw;right:2.4cqw;z-index:2;width:44px;height:44px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 0 4px rgba(0,0,0,.7))}
+.fd-mas3 svg{width:22px;height:22px;display:block}
+.fd-hoja{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.fd-hoja[hidden]{display:none}
+.fd-pan{width:100%;max-width:480px;padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#151515;animation:fdUp .24s cubic-bezier(.2,.8,.2,1) both}
+.fd-grip{width:38px;height:4px;margin:0 auto 8px;border-radius:99px;background:rgba(255,255,255,.22)}
+.fd-op{display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:0 24px;font:500 1rem 'Poppins',var(--f-x);color:#fff;text-align:left}
+.fd-op svg{width:24px;height:24px;flex:none}
+.fd-op:active{background:rgba(255,255,255,.06)}
+@keyframes fdUp{from{transform:translateY(100%)}to{transform:none}}
 </style>
+<div class="fd-hoja" id="fdHoja" hidden><div class="fd-pan" role="dialog" aria-modal="true" aria-label="Opciones"><div class="fd-grip"></div>
+<button class="fd-op" type="button" data-o="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>Agregar a lista</button>
+<button class="fd-op" type="button" data-o="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6 17.6 6.4"/></svg>No recomendar</button></div></div>
 <script>
 (function(){
-  var cont=document.getElementById('chFeed'); if(!cont) return;
+  var cont=document.getElementById('chFeed'), hoja=document.getElementById('fdHoja'); if(!cont) return;
   var CDN='https://cdn.jsdelivr.net/gh/Parallax-Oficial/cube@main/';
   var src=function(f){return window.cubeSrc?window.cubeSrc(f):CDN+f;};
   var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  /* Para sumar noticias, agrega otro objeto: img, alt, titular, cat, texto, mas (texto extra al tocar "leer más...") */
+  /* Para sumar noticias, agrega otro objeto: img, alt, cat, titular (| separa los 3 renglones; lo que va entre [[ ]] sale en verde), pos (encuadre opcional) */
   var FEED=[
-    {img:'ratman.webp',alt:'Ratman',pos:'100% 30%',titular:'Ratman reaparece en los túneles del metro',cat:'Avistamientos',texto:'Testigos aseguran haber visto a una figura encapuchada de rostro dorado moverse entre las vías poco después de la medianoche. Las autoridades no han confirmado nada.'}
+    {img:'ratman.webp',alt:'Ratman',pos:'100% 30%',cat:'Avistamientos',titular:'[[Ratman]] reaparece en|los túneles del metro:|[[¿criatura o rumor?]]'}
   ];
-  var PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
-  var NO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6 17.6 6.4"/></svg>';
-  cont.innerHTML=FEED.map(function(n,i){return '<article class="fd-c" data-i="'+i+'"><div class="fd-im"'+(n.pos?' style="--pos:'+n.pos+'"':'')+'><img alt="'+esc(n.alt)+'" draggable="false" loading="lazy"></div><div class="fd-in"><h2 class="fd-t">'+esc(n.titular)+'</h2><p class="fd-k">'+esc(n.cat)+'</p><p class="fd-p">'+esc(n.texto)+' <span class="fd-mas">leer más...</span></p><div class="fd-ac"><button type="button" data-a="lista"><span>'+PLUS+'</span>Agregar a lista</button><button type="button" data-a="no"><span>'+NO+'</span>No recomendar</button></div></div></article>';}).join('');
-
+  var DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="12" r="2"/></svg>';
+  var tit=function(t){return t.split('|').map(function(l){return '<span>'+esc(l).replace(/\[\[(.*?)\]\]/g,'<b>$1</b>')+'</span>';}).join('');};
+  cont.innerHTML=FEED.map(function(n,i){return '<article class="fd-c" data-i="'+i+'"'+(n.pos?' style="--pos:'+n.pos+'"':'')+'><img alt="'+esc(n.alt)+'" draggable="false" loading="lazy"><button class="fd-mas3" type="button" aria-label="Más opciones">'+DOTS+'</button><div class="fd-in"><p class="fd-k">'+esc(n.cat)+'</p><h2 class="fd-t">'+tit(n.titular)+'</h2></div></article>';}).join('');
   cont.querySelectorAll('.fd-c').forEach(function(card){
     var n=FEED[+card.dataset.i], im=card.querySelector('img');
     im.onerror=function(){ im.style.display='none'; };
     im.src=src(n.img);
   });
+  /* el titular se ajusta para que cada renglón quepa y queden tres */
+  function ajustar(){
+    cont.querySelectorAll('.fd-t').forEach(function(h){
+      var w=h.clientWidth; if(!w) return;
+      var px=Math.round(w*.15), ls=h.querySelectorAll('span');
+      h.style.fontSize=px+'px';
+      while(px>10 && [].some.call(ls,function(l){return l.scrollWidth>w;})){ px-=1; h.style.fontSize=px+'px'; }
+    });
+  }
+  ajustar(); window.addEventListener('resize',ajustar); window.addEventListener('load',ajustar);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(ajustar);
+  /* tres puntos: opciones */
+  var act=null;
+  var cerrar=function(){hoja.hidden=true; act=null;};
   cont.addEventListener('click',function(e){
-    var card=e.target.closest('.fd-c'); if(!card) return;
-    var n=FEED[+card.dataset.i];
-    var a=e.target.closest('[data-a]'); if(!a) return;
-    if(a.dataset.a==='lista'){ if(window.cubeCosas) window.cubeCosas.selector(n.img); }
-    else{ card.classList.add('fd-out'); setTimeout(function(){card.remove();},300); if(window.cubeAviso) window.cubeAviso('Listo, no te lo recomendaremos.'); }
+    var m=e.target.closest('.fd-mas3'); if(!m) return;
+    act=m.closest('.fd-c'); hoja.hidden=false;
   });
+  hoja.addEventListener('click',function(e){
+    if(e.target===hoja){cerrar();return;}
+    var o=e.target.closest('[data-o]'); if(!o||!act) return;
+    var card=act, n=FEED[+card.dataset.i]; cerrar();
+    if(o.dataset.o==='lista'){ if(window.cubeCosas) window.cubeCosas.selector(n.img); }
+    else{ card.remove(); if(window.cubeAviso) window.cubeAviso('Listo, no te lo recomendaremos.'); }
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!hoja.hidden) cerrar();});
 })();
 </script>
 </body>
