@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="prime-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Diseño nuevo: fondo #ECECEC · verde ácido #dbff00 · tarjetas blancas · texto negro */
 :root{--verde:#dbff00;--fondo:#ECECEC;--panel:#FFFFFF;--tarjeta:#FFFFFF;--texto:#0A0A0A;--texto-suave:#6B6F68;--negro:#0A0A0A;--tinta:#0A0A0A;--acento:#0A0A0A;--oscuro:#171917;--linea:#D6D8D3;--sutil:rgba(0,0,0,.06);--margen:3.4vw;color-scheme:light}
@@ -2829,14 +2829,14 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
 
   /* --- Hero (destacados) --- */
   const HERO = [
-    { img: 'escarlata-hero.webp', logo: 'escarlata-logo.webp', alt: 'Escarlata', genero: 'Enfermedades', l1: 'Al norte del', l2: 'mundo', sub: 'Noticias del norte', texto: 'Texto de la noticia', edad: '15+', anio: 2026 },
-    { img: 'triangle-room-hero.webp', logo: 'triangle-room-logo.webp', alt: 'Triangle Room', genero: 'Tragedias amorosas', l1: 'Al oeste del', l2: 'mundo', sub: 'Noticias del oeste', edad: '16+', anio: 2026, w: '46cqw' },
-    { img: 'the-factions-tapes-hero.webp', logo: 'the-factions-tapes-logo.webp', alt: "The Faction's Tapes", genero: 'Conexiones', l1: 'Para todo', l2: 'público', sub: 'Noticias rápidas', edad: '13+', anio: 2027, w: '42cqw', y: '-8%' },
-    { img: '096-hero.webp', logo: '096-logo.webp', alt: '096', genero: 'Avistamientos', l1: 'Encuentros de', l2: 'ultratumba', sub: 'Noticias de avistamientos', edad: '13+', anio: 2027, w: '29cqw' }
+    { img: 'ochentas-hero.webp', alt: 'Pánico de los ochenta', l1: 'Pánico de los', l2: 'ochenta', sub: 'Noticias ochenteras', pos: '100%' },
+    { img: 'otra-realidad-hero.webp', alt: 'Más allá de la realidad', l1: 'Más allá de la', l2: 'realidad', sub: 'Noticias paralelas', pos: '60%' },
+    { img: 'apocalipsis-hero.webp', alt: 'Cuenta regresiva al apocalipsis', l1: 'Cuenta regresiva al', l2: 'apocalipsis', sub: 'Noticias apocalípticas', pos: '100%' },
+    { img: '096-hero.webp', logo: '096-logo.webp', alt: '096', genero: 'Avistamientos', l1: 'Encuentros de', l2: 'ultratumba', sub: 'Noticias paranormales', edad: '13+', anio: 2027, w: '29cqw' }
     // Para sumar más destacados, agrega otro objeto con el mismo formato (w = ancho opcional del título, y = desplazamiento vertical opcional de la imagen): cambian solos cada 5 s.
   ];
   const trk = $('chTrack'), dots = $('chDots');
-  trk.innerHTML = HERO.map(h => `<article class="ch-slide"><img class="ch-img" src="${IMG_BASE}${h.img}"${h.y ? ` style="transform:translateY(${h.y})"` : ''} alt="${esc(h.alt)}" draggable="false" fetchpriority="high" onerror="this.style.display='none'"><div class="ch-fade"></div><div class="ch-rot"><h2 class="ch-t1"><span class="ch-l1">${esc(h.l1)}</span><span class="ch-l2">${esc(h.l2)}</span></h2><p class="ch-t2">${esc(h.sub)}</p></div></article>`).join('');
+  trk.innerHTML = HERO.map(h => `<article class="ch-slide"><img class="ch-img" src="${IMG_BASE}${h.img}"${(h.y || h.pos) ? ` style="${h.y ? `transform:translateY(${h.y});` : ''}${h.pos ? `object-position:50% ${h.pos}` : ''}"` : ''} alt="${esc(h.alt)}" draggable="false" fetchpriority="high" onerror="this.style.display='none'"><div class="ch-fade"></div><div class="ch-rot"><h2 class="ch-t1"><span class="ch-l1">${esc(h.l1)}</span><span class="ch-l2">${esc(h.l2)}</span></h2><p class="ch-t2">${esc(h.sub)}</p></div></article>`).join('');
   $('chHero').classList.toggle('ch-solo', HERO.length < 2);
   dots.innerHTML = HERO.length > 1 ? HERO.map((_, i) => `<button class="ch-dot" type="button" data-i="${i}" aria-label="Destacado ${i + 1}"></button>`).join('') : '';
   const slides = [...trk.children];
@@ -3431,9 +3431,9 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
 .ch-tab.on{color:#fff;border-bottom-color:#fff}
 .ch-tab:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .ch-t1{display:flex;flex-direction:column;align-items:center;text-wrap:initial;line-height:1}
-.ch-l1{font-weight:400;font-size:4.4cqw;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.6cqw}
-.ch-l2{font-weight:700;font-size:8.6cqw;letter-spacing:.07em;text-transform:uppercase}
-.ch-t2{margin-top:3.2cqw;font-size:2.6cqw;letter-spacing:.16em}
+.ch-l1{font-weight:400;font-size:max(2.3cqw,9px);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9cqw}
+.ch-l2{font-weight:700;font-size:max(4.2cqw,16px);letter-spacing:.07em;text-transform:uppercase}
+.ch-t2{margin-top:1.8cqw;font-family:'Questrial','Hanken Grotesk',system-ui,sans-serif;font-weight:400;font-size:max(1.8cqw,7.5px);letter-spacing:.2em;text-transform:none}
 </style>
 <script>
 (function(){
