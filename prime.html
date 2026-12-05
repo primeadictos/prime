@@ -350,7 +350,7 @@ function iniciarCarga(){
  load.classList.add('show');
  const ini=performance.now();let fin=false;
  (function frame(){
-  if(performance.now()-ini>=500&&listo()&&!fin){fin=true;setTimeout(salir,100);return}
+  if(performance.now()-ini>=5500&&listo()&&!fin){fin=true;setTimeout(salir,100);return}
   requestAnimationFrame(frame)})();
 }
 function salir(){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
