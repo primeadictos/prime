@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="prime-favicon.png">
 <link rel="icon" type="image/png" href="prime-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=Questrial&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -1471,8 +1472,10 @@ body.en-cosas #cosas{display:block}
 <nav class="tb" id="tabBar" aria-label="Navegación principal">
   <div class="tb-in">
     <button class="tb-b" id="tbInicio" type="button" aria-label="Inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
-    <button class="tb-b" id="tbBuscar" type="button" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg></button>
-    <button class="tb-b" id="tbListas" type="button" aria-label="Guardados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21L12 16.8 5.5 21V4.5a1 1 0 0 1 1-1z"/></svg></button>
+    <button class="tb-b" id="tbNotif" type="button" data-a="notificaciones" aria-label="Notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15.5 6 9.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
+    <button class="tb-b" id="tbBuscar" type="button" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.4" y2="16.4"/></svg></button>
+    <button class="tb-b" id="tbListas" type="button" aria-label="Mis cosas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21L12 16.8 5.5 21V4.5a1 1 0 0 1 1-1z"/></svg></button>
+    <button class="tb-b" id="tbPerfil" type="button" aria-label="Perfil"><span class="tb-av" id="tbAv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span></button>
   </div>
 </nav>
 
@@ -2829,14 +2832,14 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
 
   /* --- Hero (destacados) --- */
   const HERO = [
-    { img: 'ochentas-hero.webp', alt: 'Pánico de los ochenta', l1: 'Pánico de los', l2: 'ochenta', sub: 'Noticias ochenteras', pos: '85%' },
-    { img: 'otra-realidad-hero.webp', alt: 'Más allá de la realidad', l1: 'Más allá de la', l2: 'realidad', sub: 'Noticias paralelas', pos: '50%' },
-    { img: 'apocalipsis-hero.webp', alt: 'Cuenta regresiva al apocalipsis', l1: 'Cuenta regresiva al', l2: 'apocalipsis', sub: 'Noticias apocalípticas', pos: '75%' },
-    { img: '096-hero.webp', logo: '096-logo.webp', alt: '096', genero: 'Avistamientos', l1: 'Encuentros de', l2: 'ultratumba', sub: 'Noticias paranormales', edad: '13+', anio: 2027, w: '29cqw' }
-    // Para sumar más destacados, agrega otro objeto con el mismo formato (w = ancho opcional del título, y = desplazamiento vertical opcional de la imagen): cambian solos cada 5 s.
+    { img: 'hero-brutal-ataque.webp', alt: 'Attacco Brutale', cat: 'Asesinatos', a: 'Attacco', b: 'Brutale', sub: 'Recordamos el asesinato de los 80s', pos: '50% 30%' },
+    { img: 'hero-la-magnifica.webp', alt: 'La Magnífica', cat: 'Inusuales', a: 'La', b: 'Magnífica', sub: 'La chica que reescribió su destino', pos: '50% 30%' },
+    { img: 'hero-mujer-escarlata.webp', alt: 'Mujer Escarlata', cat: 'Enfermedades', a: 'Mujer', b: 'Escarlata', sub: 'La fiesta que terminó en desastre', pos: '50% 25%' }
   ];
   const trk = $('chTrack'), dots = $('chDots');
-  trk.innerHTML = HERO.map(h => `<article class="ch-slide"><img class="ch-img" src="${IMG_BASE}${h.img}"${(h.y || h.pos) ? ` style="${h.y ? `transform:translateY(${h.y});` : ''}${h.pos ? `object-position:50% ${h.pos}` : ''}"` : ''} alt="${esc(h.alt)}" draggable="false" fetchpriority="high" onerror="this.style.display='none'"><div class="ch-fade"></div><div class="ch-rot"><h2 class="ch-t1"><span class="ch-l1">${esc(h.l1)}</span><span class="ch-l2">${esc(h.l2)}</span></h2><p class="ch-t2">${esc(h.sub)}</p></div></article>`).join('');
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12-7.4a1 1 0 0 0 0-1.72l-12-7.4A1 1 0 0 0 7 4.6z"/></svg>';
+  trk.innerHTML = HERO.map(h => `<article class="ch-slide"><img class="ch-img" src="${h.img}" style="object-position:${h.pos}" alt="${esc(h.alt)}" draggable="false" fetchpriority="high" onerror="this.style.display='none'"><div class="pk-fade"></div><div class="pk-info"><span class="pk-cat">${esc(h.cat)}</span><h2 class="pk-tit"><span class="pk-a">${esc(h.a)}</span><span class="pk-b">${esc(h.b)}</span></h2><p class="pk-sub">${esc(h.sub)}</p><button class="pk-btn" type="button" data-pk="ver">${PLAY}<span>Ver noticia</span></button></div></article>`).join('');
+  trk.addEventListener('click', e => { if (e.target.closest('[data-pk="ver"]')) aviso('Próximamente.'); });
   $('chHero').classList.toggle('ch-solo', HERO.length < 2);
   dots.innerHTML = HERO.length > 1 ? HERO.map((_, i) => `<button class="ch-dot" type="button" data-i="${i}" aria-label="Destacado ${i + 1}"></button>`).join('') : '';
   const slides = [...trk.children];
@@ -2847,12 +2850,13 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
     [...dots.children].forEach((d, k) => { d.classList.remove('on'); d.classList.toggle('done', k < hi); });
     const c = dots.children[hi]; if (c) { void c.offsetWidth; c.classList.add('on'); }
   };
+  const paso1 = () => slides.length > 1 ? (slides[1].offsetLeft - slides[0].offsetLeft) || 1 : (trk.clientWidth || 1);
   const fx = () => {   // desvanecimiento ligado al desplazamiento
-    const p = trk.scrollLeft / (trk.clientWidth || 1);
-    slides.forEach((sl, i) => { sl.style.opacity = Math.max(0, 1 - Math.min(1, Math.abs(p - i)) * 1.15); });
+    const p = trk.scrollLeft / paso1();
+    slides.forEach((sl, i) => { sl.style.opacity = (1 - Math.min(1, Math.abs(p - i)) * .45).toFixed(3); });
   };
   const irHero = i => {
-    const to = i * trk.clientWidth;
+    const to = i * paso1();
     if (reducido) { trk.scrollTo({ left: to, behavior: 'auto' }); return; }
     cancelAnimationFrame(anim);
     const from = trk.scrollLeft, dist = to - from; if (!dist) return;
@@ -2879,7 +2883,7 @@ document.body.classList.toggle('sin-listas', !window.CUBE_LISTAS_ACTIVAS);
   }, TICK);
   trk.addEventListener('scroll', () => {
     fx();
-    const i = Math.round(trk.scrollLeft / (trk.clientWidth || 1));
+    const i = Math.round(trk.scrollLeft / paso1());
     if (i !== hi) { hi = i; marcar(); }
   }, { passive: true });
   const apretar = () => { tDown = Date.now(); abajo = true; cancelAnimationFrame(anim); trk.style.scrollSnapType = ''; autoHero(false); };
@@ -3435,6 +3439,53 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
 .ch-l2{font-weight:700;font-size:max(4.2cqw,16px);letter-spacing:.07em;text-transform:uppercase}
 .ch-t2{margin-top:1.8cqw;font-family:'Questrial','Hanken Grotesk',system-ui,sans-serif;font-weight:400;font-size:max(1.8cqw,7.5px);letter-spacing:.2em;text-transform:none}
 </style>
+<style id="peacock">
+/* ===== Copia de la app de referencia. Medidas tomadas de la captura (723 px de ancho = 100cqw) ===== */
+:root{--pk-bg:#000;--pk-g:linear-gradient(180deg,#eaff45 0%,#dbff00 48%,#c3f200 100%);--pk-f:'Poppins','Hanken Grotesk',system-ui,sans-serif}
+body:not(:is(.buscando,.en-lista,.en-cosas,.en-notif,.en-almacen,.en-profit,.en-enviar,.en-transf,.en-ventas,.en-caridad,.en-invertir,.en-grafico,.en-ops,.en-noticias,.perfil-abierto,.auth-abierto)){background:radial-gradient(130% 60% at 0 0,#151515 0%,#151515 12%,#000 100%) no-repeat,#000!important}
+#home,#nuevoHome,.app,.ch-hero{background:transparent!important}
+#nuevoHome{padding-top:calc(env(safe-area-inset-top,0px) + min(14.6vw,70px))}
+
+/* Cabecera: logo + pestañas en una fila */
+.chx .ch-top{display:flex;align-items:center;gap:6.9cqw;padding:calc(env(safe-area-inset-top,0px) + 10px) 2.8cqw 10px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.chx.sc .ch-top{background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.chx .ch-fila{display:contents}
+.chx .ch-izq{flex:none}
+.chx .ch-der{display:none}
+.chx .ch-logo img{height:7.6cqw;width:auto}
+.chx .ch-tabs{flex:1;min-width:0;margin:0;padding:0;gap:6.4cqw;align-items:center}
+.chx .ch-tab,.chx .ch-tab.on{padding:0;border:0;font:500 3.6cqw/1.2 var(--pk-f);letter-spacing:0;color:#fff}
+
+/* Tarjetas del hero */
+.ch-hero{max-width:480px;margin:0 auto;container-type:inline-size;display:block;padding-bottom:3cqw}
+.ch-track{display:flex;gap:2.1cqw;padding:0 6.6cqw;scroll-padding-left:6.6cqw;scroll-snap-type:x mandatory}
+.ch-slide{flex:0 0 84.8cqw;height:auto;aspect-ratio:613/811;border-radius:3.8cqw;background:#000;scroll-snap-align:start}
+.ch-dots{display:none!important}
+.pk-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.35) 64%,rgba(0,0,0,.76) 78%,#000 92%);pointer-events:none}
+.pk-info{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 3cqw 6.2cqw;color:#fff;font-family:var(--pk-f)}
+.pk-cat{margin-bottom:1.2cqw;font:700 max(2.2cqw,8.5px)/1 var(--pk-f);letter-spacing:.06em;text-transform:uppercase}
+.pk-tit{margin:0;display:flex;flex-direction:column;align-items:center;font-family:'Anton','Impact','Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;color:#fff;--fs:13cqw}
+.pk-a{font-size:calc(var(--fs)*.46);line-height:1.05;letter-spacing:.04em}
+.pk-b{font-size:var(--fs);line-height:.98;letter-spacing:.01em;white-space:nowrap}
+.pk-sub{margin:3cqw 0 0;font:500 3.3cqw/1.2 var(--pk-f);color:#fff;text-wrap:balance}
+.pk-btn{margin-top:4.8cqw;display:inline-flex;align-items:center;justify-content:center;gap:3cqw;height:10.1cqw;padding:0 5.6cqw;border-radius:99px;background:var(--pk-g);box-shadow:inset 0 .2cqw 0 rgba(255,255,255,.35);color:#111;font:600 3cqw/1 var(--pk-f);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:transform .15s}
+.pk-btn svg{width:2.9cqw;height:2.9cqw;flex:none}
+.pk-btn:active{transform:scale(.97)}
+.pk-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Barra inferior */
+.tb{background:linear-gradient(0deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.88) 60%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tb-in{display:flex;align-items:center;max-width:480px;padding:0;container-type:inline-size}
+#tbInicio{margin-left:14.6cqw}
+.tb-b{flex:none;position:relative;width:14cqw;height:12cqw;color:rgba(255,255,255,.92)}
+.tb-b svg{width:max(4.7cqw,18px);height:max(4.7cqw,18px);filter:none}
+.tb-b[aria-current="page"]{color:#fff}
+#tbInicio[aria-current="page"] svg path{fill:currentColor}
+.tb-b[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:.2cqw;width:8.9cqw;height:max(.55cqw,2.5px);margin-left:-4.45cqw;border-radius:3px;background:var(--pk-g)}
+.tb-av{width:7.4cqw;height:7.4cqw;min-width:26px;min-height:26px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#2c2c2c;border:1px solid rgba(255,255,255,.35);font:600 3.4cqw/1 var(--pk-f);color:#fff}
+.tb-av img{width:100%;height:100%;object-fit:cover;display:block}
+.tb-av svg{width:62%;height:62%}
+</style>
 <script>
 (function(){
   var nav=document.getElementById('chTabs'); if(!nav) return;
@@ -3442,6 +3493,13 @@ html,body,body:not(.x),body.perfil-abierto,body.en-notif,body.buscando,body.en-c
     var b=e.target.closest('.ch-tab'); if(!b||b.classList.contains('on')) return;
     if(window.cubeAviso) window.cubeAviso('Próximamente.');
   });
+})();
+</script>
+<script>
+(function(){
+  var src=document.getElementById('ppAv'), dst=document.getElementById('tbAv'), per=document.getElementById('tbPerfil');
+  if(src&&dst){ var c=function(){ dst.innerHTML=src.innerHTML; }; c(); new MutationObserver(c).observe(src,{childList:true,characterData:true,subtree:true}); }
+  if(per) per.onclick=function(){ var b=document.getElementById('btnPerfilTop'); if(b) b.click(); };
 })();
 </script>
 </body>
