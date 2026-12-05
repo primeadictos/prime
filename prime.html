@@ -106,41 +106,39 @@ body.hoja #hoja{transform:translate(-50%,0)}
 .pedit{margin-top:calc(26*var(--u));width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;background:#262626;display:grid;place-items:center}
 .pedit svg{width:calc(17*var(--u));height:calc(17*var(--u));fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== splash de carga ===== */
-#splash{position:fixed;inset:0;z-index:500;background:radial-gradient(circle at 50% 50%,#151515 0,#0c0c0c 42%,#000 85%);transition:opacity .6s ease,visibility .6s;overflow:hidden}
+/* ===== splash de carga: caritas que explotan -> logo ===== */
+#splash{position:fixed;inset:0;z-index:500;background:radial-gradient(circle at 50% 50%,#151515 0,#0c0c0c 42%,#000 85%);transition:opacity .45s ease,visibility .45s;overflow:hidden}
 #splash.out{opacity:0;visibility:hidden;pointer-events:none}
 .sp-scene{position:relative;width:min(100vw,430px);height:100%;margin:0 auto}
-.sp-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 0 calc(20*var(--u)) rgba(255,255,255,.14));transition:filter .5s}
-.sp-wrap.amarillo{filter:drop-shadow(0 0 calc(22*var(--u)) rgba(255,196,0,.5))}
-.splogo{position:static;height:calc(62*var(--u));width:calc(62*2.3244*var(--u));background:linear-gradient(#fafafa,#d6d6d6)}
-.splogo.sp-paint{position:absolute;left:0;top:0;background:linear-gradient(#ffd400,#ffb300);clip-path:inset(0 100% 0 0)}
-#splash.go .sp-wrap{animation:spIn .45s cubic-bezier(.2,.8,.3,1) forwards}
-#splash.go .sp-wrap.pop{animation:spPop .5s cubic-bezier(.2,1.5,.4,1) forwards}
-#splash.go .sp-paint{animation:spPaint 1.7s 1.35s cubic-bezier(.45,0,.55,1) both}
-@keyframes spIn{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes spPop{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes spPaint{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-/* personaje pintor */
-.sp-painter{position:absolute;left:calc(50% - 72*var(--u));top:calc(50% - 108.6*var(--u));width:0;height:0}
-#splash.go .sp-painter{animation:spMove 1.7s 1.35s cubic-bezier(.45,0,.55,1) both}
-@keyframes spMove{from{transform:translateX(0)}to{transform:translateX(calc(144.1*var(--u)))}}
-.sp-pf{position:absolute;left:calc(-85.6*var(--u));top:0;width:calc(96*var(--u));height:calc(80*var(--u));opacity:0;transform-origin:42% 52%}
-.sp-pf svg{width:100%;height:100%;display:block;overflow:visible}
-#splash.go .sp-pf{animation:spEnter .45s .7s cubic-bezier(.2,1.5,.4,1) both,spExit .35s 3.55s ease-in forwards}
-#splash.go .sp-pf svg{animation:spBob .32s 1.4s ease-in-out 5 alternate,spHop .3s 3.25s ease-out}
-@keyframes spEnter{from{opacity:0;transform:translateY(calc(-26*var(--u))) scale(.3)}to{opacity:1;transform:none}}
-@keyframes spExit{from{opacity:1;transform:none}to{opacity:0;transform:translateY(calc(-34*var(--u))) scale(.6)}}
-@keyframes spBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(calc(-3*var(--u))) rotate(2deg)}}
-@keyframes spHop{0%{transform:translateY(0)}45%{transform:translateY(calc(-14*var(--u))) rotate(-6deg)}100%{transform:translateY(0)}}
-.sp-stream{position:absolute;left:calc(-8*var(--u));top:calc(57.6*var(--u));width:calc(16*var(--u));height:calc(51*var(--u));transform-origin:50% 0;transform:scaleY(0);opacity:0}
-.sp-stream svg{width:100%;height:100%;display:block;overflow:visible}
-.sp-stream line{stroke-dasharray:9 6;animation:spDash .3s linear infinite}
-#splash.go .sp-stream{animation:spStreamIn .2s 1.2s ease-out both,spStreamOut .2s 3.05s ease-in forwards}
-@keyframes spStreamIn{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
-@keyframes spStreamOut{from{opacity:1;transform:scaleY(1)}to{opacity:0;transform:scaleY(1)}}
-@keyframes spDash{to{stroke-dashoffset:-15}}
+.sp-stage{position:absolute;left:50%;top:50%;width:0;height:0}
+.sp-face{position:absolute;left:calc(-60*var(--u));top:calc(-60*var(--u));width:calc(120*var(--u));height:calc(120*var(--u));opacity:0;filter:drop-shadow(0 0 calc(18*var(--u)) rgba(255,196,0,.32))}
+.sp-face svg{width:100%;height:100%;display:block;overflow:visible}
+.sp-face svg *{transform-box:fill-box;transform-origin:center}
+.sp-face.in{animation:fIn .26s cubic-bezier(.2,1.6,.4,1) forwards}
+.sp-face.pop{animation:fPop .3s ease-in forwards}
+@keyframes fIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes fPop{0%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(1.28)}100%{opacity:0;transform:scale(1.55)}}
+/* carita única: lentes > guiño > burbuja */
+.f1 .wink,.f1 .spark{opacity:0}
+.f1.off .gl{animation:gOff .34s cubic-bezier(.5,0,.8,.6) forwards}
+.f1.wink .eyeR{opacity:0}
+.f1.wink .wink{opacity:1}
+.f1.wink .spark{animation:fSpark .4s ease-out forwards}
+.f1.wink svg{animation:fTilt .4s ease-in-out forwards}
+.sp-face.swell{animation:fSwell .13s ease-in forwards}
+@keyframes gOff{0%{transform:translateY(0) rotate(0);opacity:1}20%{transform:translateY(4px) rotate(0);opacity:1}100%{transform:translate(8px,-58px) rotate(-22deg);opacity:0}}
+@keyframes fSpark{0%{opacity:1;transform:scale(0) rotate(0)}60%{opacity:1;transform:scale(1.35) rotate(45deg)}100%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes fTilt{0%{transform:rotate(0)}45%{transform:rotate(-10deg)}100%{transform:rotate(-5deg)}}
+@keyframes fSwell{0%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.16,1.1)}}
+/* efecto burbuja */
+.sp-fx{position:absolute;left:0;top:0;pointer-events:none;border-radius:50%}
+/* logo */
+.sp-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 0 calc(22*var(--u)) rgba(255,196,0,.5))}
+.splogo{position:static;height:calc(62*var(--u));width:calc(62*2.3244*var(--u));background:linear-gradient(#ffd400,#ffb300)}
+.sp-wrap.show{animation:spLogo .4s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes spLogo{from{opacity:0;transform:translate(-50%,-50%) scale(.45)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 /* carga */
-.sp-load{position:absolute;left:50%;top:calc(50% + 70*var(--u));width:calc(40*var(--u));height:calc(40*var(--u));transform:translateX(-50%);opacity:0;transition:opacity .35s}
+.sp-load{position:absolute;left:50%;top:calc(50% + 70*var(--u));width:calc(40*var(--u));height:calc(40*var(--u));transform:translateX(-50%);opacity:0;transition:opacity .3s}
 .sp-load.show{opacity:1}
 .sp-load svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spGiro .85s linear infinite}
 .sp-load .spin{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:104 35}
@@ -149,18 +147,23 @@ body.hoja #hoja{transform:translate(-50%,0)}
 </head>
 <body>
 <div id="splash" aria-label="Cargando" role="status">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD400"/><stop offset="1" stop-color="#FFB300"/></linearGradient><radialGradient id="spbub" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#9fd8ff" stop-opacity=".07"/><stop offset=".92" stop-color="#ff9fe0" stop-opacity=".28"/><stop offset="1" stop-color="#9fffe8" stop-opacity=".45"/></radialGradient></defs></svg>
   <div class="sp-scene">
-    <div class="sp-wrap" id="spWrap"><div class="splogo" role="img" aria-label="Prime"></div><div class="logo splogo sp-paint" aria-hidden="true"></div></div>
-    <div class="sp-painter" aria-hidden="true">
-      <div class="sp-stream"><svg viewBox="0 0 16 51"><defs><linearGradient id="spgs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="51"><stop offset="0" stop-color="#FFD400"/><stop offset="1" stop-color="#FFB300"/></linearGradient></defs><line x1="8" y1="0" x2="8" y2="44" stroke="url(#spgs)" stroke-width="6" stroke-linecap="round"/><ellipse cx="8" cy="47" rx="9" ry="4" fill="#FFB300"/></svg></div>
-      <div class="sp-pf"><svg viewBox="0 0 120 100"><defs><linearGradient id="spgf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#FFD400"/><stop offset="1" stop-color="#FFB300"/></linearGradient></defs>
-        <path d="M60 54Q74 56 87 62" fill="none" stroke="url(#spgf)" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="38" cy="42" r="30" fill="url(#spgf)"/>
-        <ellipse cx="32" cy="36" rx="4" ry="6.5" fill="#111"/><ellipse cx="52" cy="36" rx="4" ry="6.5" fill="#111"/>
-        <path d="M26 52Q40 67 54 52" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
-        <g transform="translate(88 62) rotate(75)"><path d="M-14 -16L14 -16L10 16L-10 16Z" fill="#d6d6d6"/><path d="M-12 -4H12" stroke="#b4b4b4" stroke-width="3"/><rect x="-15.5" y="-20" width="31" height="6" rx="2.5" fill="#a9a9a9"/><ellipse cx="0" cy="-16.5" rx="13" ry="3.6" fill="#FFD400"/><circle cx="14" cy="-16" r="3.8" fill="#FFC400"/></g>
+    <div class="sp-stage" id="spStage" aria-hidden="true">
+      <div class="sp-face f1"><svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="url(#spfg)"/>
+        <ellipse cx="34" cy="44" rx="5.5" ry="8" fill="#111"/>
+        <ellipse class="eyeR" cx="66" cy="44" rx="5.5" ry="8" fill="#111"/>
+        <path class="wink" d="M56 48Q66 36 76 48" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <path d="M30 69Q50 87 70 69" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <g class="gl"><path d="M8 38H92" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M15 38H48Q48 64 31.5 64Q15 64 15 38Z" fill="#111"/><path d="M52 38H85Q85 64 68.5 64Q52 64 52 38Z" fill="#111"/><path d="M47 40Q50 36 53 40" fill="none" stroke="#111" stroke-width="3"/>
+          <g stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"><path d="M22 44L28 44"/><path d="M59 44L65 44"/></g></g>
+        <g transform="translate(85 21)"><path class="spark" d="M0 -10Q1.8 -1.8 10 0Q1.8 1.8 0 10Q-1.8 1.8 -10 0Q-1.8 -1.8 0 -10Z" fill="#fff"/></g>
+        <circle cx="50" cy="50" r="50" fill="url(#spbub)" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>
+        <path d="M19 32Q25 19 40 13" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
       </svg></div>
     </div>
+    <div class="sp-wrap" id="spWrap"><div class="splogo logo" role="img" aria-label="Prime"></div></div>
     <div class="sp-load" id="spLoad"><svg viewBox="0 0 56 56"><circle class="spin" cx="28" cy="28" r="22"/></svg></div>
   </div>
 </div>
@@ -312,15 +315,42 @@ let total=0,done=0;const t0=performance.now();
 total++;(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('22px Anton'),document.fonts.load('500 20px Poppins'),document.fonts.load('600 20px Poppins')]).catch(()=>{}):Promise.resolve()).then(()=>done++);
 total++;if(document.readyState==='complete')done++;else addEventListener('load',()=>done++,{once:true});
 const listo=()=>performance.now()-t0>14000||done>=total;
-// ---- línea de tiempo (la parte visual vive en el CSS bajo #splash.go) ----
-requestAnimationFrame(()=>sp.classList.add('go'));
-setTimeout(()=>{wrap.classList.add('amarillo');wrap.classList.add('pop')},3050);
-setTimeout(iniciarCarga,3900);
+// ---- línea de tiempo: 5 caritas (entra > mini animación > explota) > logo > carga ----
+const stage=$('spStage'),face=stage.querySelector('.sp-face'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const U=Math.min(innerWidth,430)/390,rnd=(a,b)=>a+Math.random()*(b-a);
+// la burbuja revienta: onda, trozos de película y gotitas
+function reventar(){
+ const add=(el,css)=>{el.className='sp-fx';el.style.cssText=css;stage.appendChild(el);return el};
+ const R=52*U;
+ const ring=add(document.createElement('div'),`width:${2*R}px;height:${2*R}px;margin:${-R}px 0 0 ${-R}px;border:${1.6*U}px solid rgba(255,255,255,.85)`);
+ ring.animate([{transform:'scale(.95)',opacity:.95},{transform:'scale(1.9)',opacity:0}],{duration:380,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>ring.remove();
+ const film=['rgba(255,255,255,.95)','rgba(150,215,255,.9)','rgba(255,165,230,.85)','rgba(160,255,225,.85)','rgba(255,212,0,.95)'];
+ const n=11;
+ for(let i=0;i<n;i++){
+  const ang=i/n*Math.PI*2+rnd(-.2,.2),sz=rnd(24,40)*U,d=rnd(1.5,2.2),rot=ang*180/Math.PI+90,spin=rnd(-70,70);
+  const p=add(document.createElement('div'),`width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;border:${2.4*U}px solid transparent;border-top-color:${film[i%film.length]};border-right-color:${i%2?'transparent':film[(i+1)%film.length]}`);
+  p.animate([{transform:`translate(${Math.cos(ang)*R}px,${Math.sin(ang)*R}px) rotate(${rot}deg) scale(1)`,opacity:1},{transform:`translate(${Math.cos(ang)*R*d}px,${Math.sin(ang)*R*d+8*U}px) rotate(${rot+spin}deg) scale(.55)`,opacity:0}],{duration:rnd(380,520),easing:'cubic-bezier(.1,.75,.3,1)'}).onfinish=()=>p.remove()}
+ for(let i=0;i<22;i++){
+  const ang=rnd(0,Math.PI*2),sz=rnd(3,7.5)*U,d=R*rnd(1.2,2.5),c=i%3?'rgba(255,255,255,.9)':'#FFD400';
+  const p=add(document.createElement('div'),`width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;background:${c}`);
+  p.animate([{transform:`translate(${Math.cos(ang)*R*.8}px,${Math.sin(ang)*R*.8}px) scale(1)`,opacity:1},{transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d+16*U}px) scale(.2)`,opacity:0}],{duration:rnd(420,640),easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>p.remove()}
+}
+(async function(){
+ await sleep(100);
+ face.classList.add('in');await sleep(300);
+ face.classList.add('off');await sleep(340);
+ face.classList.add('wink');await sleep(460);
+ face.classList.add('swell');await sleep(130);
+ face.remove();reventar();await sleep(120);
+ wrap.classList.add('show');
+ await sleep(420);
+ iniciarCarga();
+})();
 function iniciarCarga(){
  load.classList.add('show');
  const ini=performance.now();let fin=false;
  (function frame(){
-  if(performance.now()-ini>=5000&&listo()&&!fin){fin=true;setTimeout(salir,150);return}
+  if(performance.now()-ini>=500&&listo()&&!fin){fin=true;setTimeout(salir,100);return}
   requestAnimationFrame(frame)})();
 }
 function salir(){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
