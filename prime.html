@@ -301,11 +301,7 @@ button,.nw,.rs,.links a{transition:scale .18s var(--ease),background-color .2s}
 .boing{animation:boing .6s var(--pop)}
 @keyframes boing{30%{scale:1.15;rotate:-6deg}60%{scale:.95;rotate:4deg}}
 /* barra inferior */
-.intro .nav{animation:navUp .6s var(--ease) .15s backwards}
-@keyframes navUp{from{opacity:0;translate:0 140%}}
 .intro .top{animation:fadeDown .5s var(--ease) backwards}
-.nav .it.on::after{animation:barIn .4s var(--ease) backwards}
-@keyframes barIn{from{scale:0 1;opacity:0}}
 .nav .it.on svg{animation:icPop .5s var(--pop)}
 #navNotif.on svg{animation:bell .7s ease-out;transform-origin:50% 15%}
 #navLupa.on svg{animation:lupa .6s var(--ease)}
@@ -379,17 +375,13 @@ body.hoja #hoja button:nth-of-type(1){animation-delay:.08s}body.hoja #hoja butto
 .pp-note.er{animation:shk .4s}
 @keyframes shk{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
 
-/* barra superior compacta y fija; las dos barras se ocultan al bajar */
-#home{padding-top:calc(84*var(--u))}
-.top{position:fixed;top:0;left:50%;right:auto;width:min(100vw,430px);height:calc(72*var(--u));transform:translateX(-50%);z-index:30;gap:calc(28*var(--u));transition:translate .3s var(--ease),background-color .25s}
-.top .logo{height:calc(19*var(--u));width:calc(19*2.3244*var(--u))}
-.top .links{gap:calc(24*var(--u))}
-.top .links a,.top .links button{font-size:calc(11.5*var(--u))}
-body.sc .top{background:rgba(14,14,14,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.menu-mas{position:fixed;top:calc(56*var(--u));right:max(calc(20*var(--u)),calc((100vw - 430px)/2 + 20*var(--u)))}
-.nav{transition:opacity .2s,translate .3s var(--ease)}
-body.bar-off .top{translate:0 -110%}
-body.bar-off .nav{translate:0 calc(100% + 70px)}
+/* barra superior fija (vuelve a la normalidad arriba); barra inferior se oculta al bajar */
+#home{padding-top:calc(76*var(--u))}
+.top{position:fixed;top:0;left:50%;right:auto;width:min(100vw,430px);height:calc(88*var(--u));transform:translateX(-50%);z-index:30;transition:height .25s var(--ease),background-color .25s}
+body.sc .top{height:calc(64*var(--u));background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.menu-mas{position:fixed;top:calc(65*var(--u));right:max(calc(20*var(--u)),calc((100vw - 430px)/2 + 20*var(--u)))}
+.nav{transition:opacity .22s,translate .28s var(--ease)}
+body.bar-off .nav{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -495,15 +487,14 @@ addEventListener('resize',()=>ir(idx,false));montar();ir(n>1?1:0,false);auto();
 // menú Más
 const bm=$('btnMas'),mm=$('menuMas');
 bm.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden};
-// ocultar barras al bajar, mostrarlas al subir un poco
+// barra inferior: se oculta al bajar y vuelve al subir; la superior sigue con el scroll
 let ly=scrollY,acc=0;
 addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-ly;ly=y;
- B.classList.toggle('sc',y>8);
+ B.classList.toggle('sc',y>30);
  if(y<=8){acc=0;B.classList.remove('bar-off');return}
  if(d===0)return;
  if((d>0)!==(acc>0))acc=0;acc+=d;
- if(acc>12&&y>70){if(!B.classList.contains('bar-off')){B.classList.add('bar-off');mm.hidden=true}}
- else if(acc<-24)B.classList.remove('bar-off')},{passive:true});
+ if(acc>12&&y>70)B.classList.add('bar-off');else if(acc<-20)B.classList.remove('bar-off')},{passive:true});
 // hoja inferior de tres puntos
 let cur=null;const hoja=$('hoja');
 const cerrar=()=>{document.body.classList.remove('hoja');cur=null};
