@@ -25,6 +25,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .pista.arr{transition:none}
 .hero{position:relative;flex:0 0 calc(350*var(--u));height:calc(432*var(--u));border-radius:calc(28*var(--u));overflow:hidden;background:#111;transform:scale(.9);opacity:.8;transition:transform .38s cubic-bezier(.22,.8,.3,1),opacity .38s}
 .hero.activo{transform:scale(1);opacity:1}
+.hero.h1>img:first-child{transform:scale(1.1) translateY(-4%)}
 .arr .hero{transition:none}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#000 0,rgba(0,0,0,.96) 22%,rgba(0,0,0,.72) 36%,rgba(0,0,0,.25) 52%,transparent 66%)}
@@ -634,7 +635,7 @@ async function cargarNoticias(){if(!_db)return;
  try{const r=await _db.from('noticias').select(COLS).lte('publicar_en',new Date().toISOString()).order('publicar_en',{ascending:false}).limit(500);
   if(r.error)throw r.error;NOT=r.data.map(mapN);pintarHome()}catch(e){console.warn('No se pudieron cargar los relatos',e)}}
 // ---- portada ----
-const heroHTML=(h,i)=>`<article class="hero"><img src="${h.img}" alt="${esc(h.t)}" draggable="false"><button class="mini" aria-label="Más opciones" data-id="h${i}">${PUNTOS}</button><img class="hlogo" src="${h.logo}" alt="${esc(h.t)}" draggable="false"><p class="meta">${esc(h.m)}</p><button class="btn-ver" type="button">${PLAY}<span>Ver ahora</span></button></article>`;
+const heroHTML=(h,i)=>`<article class="hero h${i}"><img src="${h.img}" alt="${esc(h.t)}" draggable="false"><button class="mini" aria-label="Más opciones" data-id="h${i}">${PUNTOS}</button><img class="hlogo" src="${h.logo}" alt="${esc(h.t)}" draggable="false"><p class="meta">${esc(h.m)}</p><button class="btn-ver" type="button">${PLAY}<span>Ver ahora</span></button></article>`;
 const card=(n,rk)=>{const th=`<div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false">`:''}<button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button></div>`;
  return rk?`<article class="nw tp" data-nid="${n.id}"><span class="rk">${rk}</span>${th}</article>`:`<article class="nw" data-nid="${n.id}">${th}<h3 class="titular">${esc(n.t)}</h3><p class="meta">${esc(n.d)}</p></article>`};
 const visibles=()=>{const oc=CFG.ocultas||[];return NOT.filter(n=>!oc.includes(n.id))};
