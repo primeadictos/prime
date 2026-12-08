@@ -273,6 +273,119 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 .ar .rt b{font-size:calc(13.5*var(--u));font-weight:600;line-height:1.3}
 .ar .rt small{font-size:calc(11*var(--u));color:#8a8a8a}
 .ar-b{display:flex;gap:calc(8*var(--u));margin-top:calc(8*var(--u))}
+/* ===== micro-animaciones ===== */
+:root{--ease:cubic-bezier(.22,.8,.3,1);--pop:cubic-bezier(.2,1.6,.4,1)}
+button,.nw,.rs,.links a{transition:scale .18s var(--ease),background-color .2s}
+.pf .av{transition:width .35s cubic-bezier(.22,.8,.3,1),height .35s cubic-bezier(.22,.8,.3,1),scale .2s var(--ease)}
+@keyframes fadeUp{from{opacity:0;translate:0 10px}}
+@keyframes fadeDown{from{opacity:0;translate:0 -12px}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes pop{from{opacity:0;scale:.5}}
+/* presionar */
+.btn-ver:active,.pagos:active,.pp-btn:active,.chip:active,.nt-b:active,.pedit:active,.ad-back:active{scale:.93}
+.mini:active,.nav .it:active,#navPerfil:active{scale:.8}
+.nw:active,.rs:active{scale:.965}
+.pm-k button:active,.am-r button:active{scale:.88}
+.links a:active,.links button:active{scale:.92}
+.top .logo:active{scale:.9}
+#hoja button:active{scale:.98}
+.pfila.hold .pf.on .av{scale:.95}
+/* ondas y chispas */
+.rpl{position:absolute;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;translate:-50% -50%;scale:0;animation:rpl .55s ease-out forwards}
+@keyframes rpl{to{scale:1;opacity:0}}
+.pp-btn,.chip,.pagos,#hoja button,.menu-mas a,.ad-back,.am-r button,.pm-k button,.pm-c,.am-c{position:relative;overflow:hidden}
+.btn-ver{overflow:hidden}
+.fxp{position:fixed;width:0;height:0;z-index:999;pointer-events:none}
+.fxp i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--k);animation:burst .6s var(--ease) forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.boing{animation:boing .6s var(--pop)}
+@keyframes boing{30%{scale:1.15;rotate:-6deg}60%{scale:.95;rotate:4deg}}
+/* barra inferior */
+.intro .nav{animation:navUp .6s var(--ease) .15s backwards}
+@keyframes navUp{from{opacity:0;translate:0 140%}}
+.intro .top{animation:fadeDown .5s var(--ease) backwards}
+.nav .it.on::after{animation:barIn .4s var(--ease) backwards}
+@keyframes barIn{from{scale:0 1;opacity:0}}
+.nav .it.on svg{animation:icPop .5s var(--pop)}
+#navNotif.on svg{animation:bell .7s ease-out;transform-origin:50% 15%}
+#navLupa.on svg{animation:lupa .6s var(--ease)}
+#navCosas.on svg{animation:drop .55s var(--pop)}
+#navInicio.on svg{animation:hop .5s var(--pop)}
+#navPerfil.on::after{animation:ringIn .5s var(--pop) backwards}
+@keyframes icPop{0%{scale:.6}60%{scale:1.2}}
+@keyframes bell{15%{rotate:18deg}30%{rotate:-16deg}45%{rotate:11deg}60%{rotate:-8deg}75%{rotate:4deg}}
+@keyframes lupa{0%{scale:.7;rotate:-30deg}60%{scale:1.15;rotate:10deg}}
+@keyframes drop{0%{translate:0 -10px;scale:.8}55%{translate:0 3px}}
+@keyframes hop{40%{translate:0 -6px;scale:1.1}}
+@keyframes ringIn{from{opacity:0;scale:.6;rotate:-90deg}}
+/* portada */
+.hero.activo .hlogo{animation:hlogo .6s var(--ease) backwards}
+@keyframes hlogo{from{opacity:0;translate:0 14px;scale:.9}}
+.hero.activo .meta{animation:fadeUp .5s var(--ease) .12s backwards}
+.hero.activo .btn-ver{animation:btnIn .55s var(--pop) .2s backwards}
+@keyframes btnIn{from{opacity:0;translate:0 10px;scale:.8}}
+.btn-ver::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);translate:-120% 0}
+.hero.activo .btn-ver::after{animation:shine 3.2s 1s infinite}
+@keyframes shine{0%{translate:-120% 0}40%,100%{translate:120% 0}}
+.hero.activo .btn-ver svg{animation:nudge 1.8s 1.2s infinite}
+@keyframes nudge{30%{translate:3px 0}60%,100%{translate:0 0}}
+.dots i{transition:width .35s var(--ease),background .3s,border-radius .3s}
+.dots i.on{width:calc(18*var(--u));border-radius:9px}
+.rv{opacity:0;translate:0 18px;scale:.97}
+.rv.in{opacity:1;translate:0 0;scale:1;transition:opacity .55s var(--ease) var(--d,0s),translate .55s var(--ease) var(--d,0s),scale .55s var(--ease) var(--d,0s)}
+.sec .new{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 calc(7*var(--u)) rgba(255,255,255,0)}}
+.mini.wave i{animation:wave .5s var(--ease)}
+.mini.wave i:nth-child(2){animation-delay:.07s}.mini.wave i:nth-child(3){animation-delay:.14s}
+@keyframes wave{40%{translate:0 -4px;scale:1.4}}
+body.hoja #hoja button{animation:fadeUp .4s var(--ease) backwards}
+body.hoja #hoja button:nth-of-type(1){animation-delay:.08s}body.hoja #hoja button:nth-of-type(2){animation-delay:.14s}
+/* menú Más */
+#btnMas svg{transition:transform .3s var(--ease)}
+#btnMas.open svg{transform:rotate(180deg)}
+.menu-mas{transform-origin:top right}
+.menu-mas a{animation:fadeUp .3s var(--ease) .06s backwards}
+/* perfiles */
+#perfiles h1{animation:fadeUp .6s var(--ease) .1s backwards}
+.ptrack .pf{animation:pfIn .5s var(--pop) backwards}
+.ptrack .pf:nth-child(2){animation-delay:.06s}.ptrack .pf:nth-child(3){animation-delay:.12s}.ptrack .pf:nth-child(4){animation-delay:.18s}.ptrack .pf:nth-child(5){animation-delay:.24s}
+@keyframes pfIn{from{opacity:0;translate:0 20px;scale:.8}}
+.pf.on .av{animation:avPop .55s var(--pop),float 3.6s ease-in-out .6s infinite}
+@keyframes avPop{from{scale:.88}}
+@keyframes float{50%{translate:0 calc(-5*var(--u))}}
+.pnom.swap{animation:fadeUp .35s var(--ease)}
+.pedit.wig svg{animation:wig .5s}
+@keyframes wig{25%{rotate:-25deg;translate:0 -2px}60%{rotate:15deg}}
+/* ventanas */
+#pinM:not([hidden]),#avM:not([hidden]),#secM:not([hidden]){animation:fadeIn .25s ease backwards}
+#pinM:not([hidden]) .pm,#avM:not([hidden]) .am,#secM:not([hidden]) .am{animation:modalIn .4s var(--pop) backwards}
+@keyframes modalIn{from{opacity:0;translate:0 24px;scale:.94}}
+.pm-d i{transition:background .15s,scale .25s var(--pop)}
+.pm-d i.on{scale:1.2}
+.am-r button{animation:pop .45s var(--pop) backwards}
+.am-r button:nth-child(2){animation-delay:.06s}.am-r button:nth-child(3){animation-delay:.12s}.am-r button:nth-child(4){animation-delay:.18s}
+.chip.on{animation:chipPop .35s var(--pop)}
+@keyframes chipPop{40%{scale:1.12}}
+/* paneles y relato */
+#panel.sw{animation:fadeUp .38s var(--ease) backwards}
+#noticia:not([hidden]),#adm:not([hidden]){animation:ntIn .42s var(--ease) backwards}
+@keyframes ntIn{from{opacity:0;translate:0 7%;scale:.96}}
+.nt-img img{animation:settle 1s var(--ease) backwards}
+@keyframes settle{from{scale:1.14}}
+.nt-body>*{animation:fadeUp .5s var(--ease) backwards}
+.nt-body>:nth-child(1){animation-delay:.12s}.nt-body>:nth-child(2){animation-delay:.18s}.nt-body>:nth-child(3){animation-delay:.24s}.nt-body>:nth-child(4){animation-delay:.3s}
+#noticia:not([hidden]) .nt-b{animation:pop .45s var(--pop) .25s backwards}
+.nt-sv.on svg{animation:bm .5s var(--pop)}
+@keyframes bm{0%{scale:.5;rotate:-20deg}60%{scale:1.3;rotate:8deg}}
+.rs,#panel .fila,.ar{animation:fadeUp .35s var(--ease) backwards}
+.rs:nth-child(2){animation-delay:.04s}.rs:nth-child(3){animation-delay:.08s}.rs:nth-child(4){animation-delay:.12s}.rs:nth-child(5){animation-delay:.16s}
+.pp-sw i{transition:background .3s}
+.pp-sw.flip i{animation:swFlip .45s var(--pop)}
+.pp-sw.flip span{animation:fadeUp .3s var(--ease)}
+@keyframes swFlip{0%{scale:.6}60%{scale:1.25}}
+.pp-note.ok{animation:fadeUp .35s var(--ease)}
+.pp-note.er{animation:shk .4s}
+@keyframes shk{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
 </style>
 </head>
 <body>
@@ -807,6 +920,55 @@ function iniciarCarga(){
   requestAnimationFrame(frame)})();
 }
 function salir(){sp.classList.add('out');setTimeout(()=>sp.remove(),700)}
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),B=document.body,off=()=>B.classList.contains('noanim');
+const RS='.pp-btn,.chip,.pagos,.btn-ver,#hoja button,.menu-mas a,.ad-back,.am-r button,.pm-k button:not(.v),.pm-c,.am-c';
+const flash=(el,c,ms)=>{if(!el||off())return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),ms)};
+// onda al tocar
+document.addEventListener('pointerdown',e=>{if(off())return;const t=e.target.closest(RS);if(!t||t.disabled)return;
+ const r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,d=document.createElement('span');d.className='rpl';
+ d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;t.appendChild(d);d.onanimationend=()=>d.remove()},{passive:true});
+// chispas
+function burst(el,col){if(off()||!el)return;const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='fxp';
+ f.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;
+ for(let i=0;i<8;i++){const a=i/8*6.283+Math.random()*.4,k=26+Math.random()*14,p=document.createElement('i');
+  p.style.cssText=`--dx:${Math.cos(a)*k}px;--dy:${Math.sin(a)*k}px;--k:${col}`;f.appendChild(p)}
+ B.appendChild(f);setTimeout(()=>f.remove(),700)}
+$('ntSv').addEventListener('click',()=>{if($('ntSv').classList.contains('on'))burst($('ntSv'),'#ffd400')});
+$('hoja').addEventListener('click',e=>{const b=e.target.closest('button[data-a=g]');if(b&&/Agregar/.test(b.textContent))burst(b.querySelector('svg')||b,'#ffd400')},true);
+// tres puntos y logo
+document.addEventListener('click',e=>{const m=e.target.closest('.mini');if(m)flash(m,'wave',650);
+ const l=e.target.closest('.top .logo');if(l)flash(l,'boing',650)});
+// barra inferior: repetir el icono al tocar y animar el panel
+const panel=$('panel');
+['navInicio','navNotif','navLupa','navCosas','navPerfil'].forEach(id=>$(id).addEventListener('click',()=>{
+ const s=$(id).querySelector('svg,img');if(s&&!off()){s.style.animation='none';void s.offsetWidth;s.style.animation=''}
+ if(id!=='navInicio'&&!off()){panel.classList.remove('sw');void panel.offsetWidth;panel.classList.add('sw')}}));
+panel.addEventListener('animationend',e=>{if(e.target===panel)panel.classList.remove('sw')});
+// interruptores
+panel.addEventListener('click',e=>{const b=e.target.closest('.pp-sw');if(!b)return;const k=b.dataset.pp;
+ setTimeout(()=>{const n=panel.querySelector('.pp-sw[data-pp="'+k+'"]');if(n&&!off())n.classList.add('flip')},0)},true);
+// perfiles
+$('pedit').addEventListener('click',()=>flash($('pedit'),'wig',600));
+const pfl=$('pfila');pfl.addEventListener('pointerdown',()=>pfl.classList.add('hold'));
+['pointerup','pointercancel'].forEach(t=>pfl.addEventListener(t,()=>pfl.classList.remove('hold')));
+const pnom=$('pnom');let last='';
+new MutationObserver(()=>{const t=pnom.textContent;if(t!==last){last=t;flash(pnom,'swap',450)}}).observe(pnom,{childList:true,characterData:true,subtree:true});
+// menú Más
+new MutationObserver(()=>$('btnMas').classList.toggle('open',!$('menuMas').hidden)).observe($('menuMas'),{attributes:true,attributeFilter:['hidden']});
+// entrada al abrir un perfil
+const per=$('perfiles');
+new MutationObserver(()=>{if(per.classList.contains('fuera')&&!off()){B.classList.add('intro');setTimeout(()=>B.classList.remove('intro'),1100)}}).observe(per,{attributes:true,attributeFilter:['class']});
+// tarjetas y títulos aparecen al entrar en pantalla (una sola vez por relato)
+const seen=new Set(),io=new IntersectionObserver(es=>{let k=0;es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;io.unobserve(t);
+ t.style.setProperty('--d',Math.min(k++,6)*.07+'s');t.classList.add('in');
+ setTimeout(()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},1200)})},{threshold:.15}),secs=$('secs');
+new MutationObserver(()=>{if(off())return;secs.querySelectorAll('.nw,.sec').forEach(t=>{
+ const h=t.closest('section'),key=(t.dataset.nid||'')+'|'+(h&&h.querySelector('h2')?h.querySelector('h2').textContent:'');
+ if(seen.has(key))return;seen.add(key);t.classList.add('rv');io.observe(t)})}).observe(secs,{childList:true});
 })();
 </script>
 </body>
