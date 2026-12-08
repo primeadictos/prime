@@ -46,9 +46,9 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .sec .tb{display:block;height:calc(23*var(--u));width:auto}
 .sec .new{display:inline-flex;align-items:center;justify-content:center;height:calc(19*var(--u));padding:0 calc(9*var(--u));border-radius:999px;background:#fff;color:#000;font-size:calc(10.5*var(--u));font-weight:700;line-height:1}
 .sec{margin:calc(32*var(--u)) 0 calc(13.5*var(--u)) calc(20.2*var(--u));display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(15.5*var(--u));line-height:calc(18*var(--u));font-weight:400;color:#f2f2f2;white-space:nowrap}
-.nwl{width:100%;display:flex;gap:calc(10*var(--u));padding:0 calc(20*var(--u)) 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-left:calc(20*var(--u));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nwl{width:100%;display:flex;gap:calc(10*var(--u));padding:0 calc(20*var(--u)) 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-left:calc(20*var(--u));scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nwl::-webkit-scrollbar{display:none}
-.nw{position:relative;flex:0 0 calc(228*var(--u));min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.nw{position:relative;flex:0 0 calc(228*var(--u));min-width:0;scroll-snap-align:start}
 .nw .th::after{border-radius:calc(6*var(--u));border-color:rgba(255,255,255,.07);border-width:calc(1*var(--u))}
 .nw .th{position:relative;width:100%;aspect-ratio:16/9;border-radius:calc(6*var(--u));overflow:hidden;background:linear-gradient(135deg,#151515 0,#000 65%)}
 .nw .mini{position:absolute;right:calc(4*var(--u));top:calc(4*var(--u));width:calc(24*var(--u));height:calc(34*var(--u));gap:calc(3.4*var(--u))}
@@ -193,7 +193,7 @@ body.hoja #hoja{transform:translate(-50%,0)}
 .pp-out{margin-bottom:calc(20*var(--u))}
 #navPerfil img{border-radius:50%}
 #navPerfil.on{overflow:visible}
-#navPerfil.on::after{content:"";position:absolute;inset:calc(-3*var(--u));border-radius:50%;padding:calc(2*var(--u));background:linear-gradient(#ffd400,#ffb300);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#navPerfil.on::after{content:"";position:absolute;inset:calc(-3*var(--u));border-radius:50%;padding:calc(1.2*var(--u));background:linear-gradient(#ffd400,#ffb300);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 #pinM{position:fixed;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center}
 .pm{width:min(100vw,430px);display:flex;flex-direction:column;align-items:center}
@@ -324,8 +324,6 @@ button,.nw,.rs,.links a{transition:scale .18s var(--ease),background-color .2s}
 .dots i.on{width:calc(18*var(--u));border-radius:9px}
 .rv{opacity:0;translate:0 18px;scale:.97}
 .rv.in{opacity:1;translate:0 0;scale:1;transition:opacity .55s var(--ease) var(--d,0s),translate .55s var(--ease) var(--d,0s),scale .55s var(--ease) var(--d,0s)}
-.sec .new{animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 calc(7*var(--u)) rgba(255,255,255,0)}}
 body.hoja #hoja button{animation:fadeUp .4s var(--ease) backwards}
 body.hoja #hoja button:nth-of-type(1){animation-delay:.08s}body.hoja #hoja button:nth-of-type(2){animation-delay:.14s}
 /* menú Más */
@@ -376,12 +374,12 @@ body.hoja #hoja button:nth-of-type(1){animation-delay:.08s}body.hoja #hoja butto
 @keyframes shk{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
 
 /* barra superior fija (vuelve a la normalidad arriba); barra inferior se oculta al bajar */
-#home{padding-top:calc(76*var(--u))}
-.top{position:fixed;top:0;left:50%;right:auto;width:min(100vw,430px);height:calc(88*var(--u));transform:translateX(-50%);z-index:30;transition:height .25s var(--ease),background-color .25s}
-body.sc .top{height:calc(64*var(--u));background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.menu-mas{position:fixed;top:calc(65*var(--u));right:max(calc(20*var(--u)),calc((100vw - 430px)/2 + 20*var(--u)))}
-.nav{transition:opacity .22s,translate .28s var(--ease)}
-body.bar-off .nav{translate:0 calc(100% + 40px);opacity:0;pointer-events:none}
+#home{padding-top:calc(72*var(--u))}
+.top{position:fixed;top:0;left:50%;right:auto;width:min(100vw,430px);height:calc(72*var(--u));transform:translateX(-50%);z-index:30;transition:background-color .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s}
+body.sc .top{background:rgba(0,0,0,.88)}
+.menu-mas{position:fixed;top:calc(60*var(--u));right:max(calc(20*var(--u)),calc((100vw - 430px)/2 + 20*var(--u)))}
+.nav{transition:opacity .35s ease,translate .35s ease}
+body.bar-off .nav{opacity:0;translate:0 14px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -488,13 +486,13 @@ addEventListener('resize',()=>ir(idx,false));montar();ir(n>1?1:0,false);auto();
 const bm=$('btnMas'),mm=$('menuMas');
 bm.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden};
 // barra inferior: se oculta al bajar y vuelve al subir; la superior sigue con el scroll
-let ly=scrollY,acc=0;
+let ly=scrollY,acc=0;const BD=document.body;
 addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-ly;ly=y;
- B.classList.toggle('sc',y>30);
- if(y<=8){acc=0;B.classList.remove('bar-off');return}
+ BD.classList.toggle('sc',y>30);
+ if(y<=8){acc=0;BD.classList.remove('bar-off');return}
  if(d===0)return;
  if((d>0)!==(acc>0))acc=0;acc+=d;
- if(acc>12&&y>70)B.classList.add('bar-off');else if(acc<-20)B.classList.remove('bar-off')},{passive:true});
+ if(acc>12&&y>70)BD.classList.add('bar-off');else if(acc<-20)BD.classList.remove('bar-off')},{passive:true});
 // hoja inferior de tres puntos
 let cur=null;const hoja=$('hoja');
 const cerrar=()=>{document.body.classList.remove('hoja');cur=null};
@@ -760,7 +758,7 @@ async function cargarNoticias(){if(!_db)return;
   if(r.error)throw r.error;NOT=r.data.map(mapN);pintarHome()}catch(e){console.warn('No se pudieron cargar los relatos',e)}}
 // ---- portada ----
 const heroHTML=(h,i)=>`<article class="hero h${i}"><img src="${h.img}" alt="${esc(h.t)}" draggable="false"><button class="mini" aria-label="Más opciones" data-id="h${i}">${PUNTOS}</button><img class="hlogo" src="${h.logo}" alt="${esc(h.t)}" draggable="false"><p class="meta">${esc(h.m)}</p><button class="btn-ver" type="button">${PLAY}<span>Ver ahora</span></button></article>`;
-const card=(n,rk)=>{const th=`<div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false">`:''}<button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button></div>`;
+const card=(n,rk)=>{const th=`<div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false">`:''}${rk?'':`<button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button>`}</div>`;
  return rk?`<article class="nw tp" data-nid="${n.id}"><span class="rk">${rk}</span>${th}</article>`:`<article class="nw" data-nid="${n.id}">${th}<h3 class="titular">${esc(n.t)}</h3><p class="meta">${esc(n.d)}</p></article>`};
 const visibles=()=>{const oc=CFG.ocultas||[];return NOT.filter(n=>!oc.includes(n.id))};
 function pintarHome(){const v=visibles(),oc=CFG.ocultas||[],hs=HERO.map((h,i)=>[h,i]).filter(x=>!oc.includes('h'+x[1]));
