@@ -223,6 +223,9 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 .am-r img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .am-c{margin-top:calc(24*var(--u));color:#bbb;font-size:calc(13.5*var(--u));padding:calc(10*var(--u)) calc(18*var(--u))}
 .nw .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.seg .nw{flex:0 0 calc(176*var(--u))}
+.seg .nw .titular{font-size:calc(13*var(--u));line-height:calc(18*var(--u));margin-top:calc(8*var(--u))}
+.seg .nw .meta{font-size:calc(11*var(--u));line-height:calc(15*var(--u))}
 .nw.tp{flex:0 0 auto;display:flex;align-items:center;width:auto;margin-right:calc(8*var(--u))}
 .nw.tp .th{flex:0 0 calc(196*var(--u));width:calc(196*var(--u));z-index:2}
 .nw .rk{position:relative;z-index:1;flex:none;margin-right:calc(-6*var(--u));padding:0 calc(10*var(--u)) 0 calc(4*var(--u));transform:translateY(calc(5*var(--u)));font-size:calc(104*var(--u));font-weight:700;font-style:italic;letter-spacing:calc(-4*var(--u));line-height:1;background:linear-gradient(115deg,#fff 15%,#8d8d8d 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -380,6 +383,17 @@ body.sc .top{background:rgba(0,0,0,.88)}
 .menu-mas{position:fixed;top:calc(60*var(--u));right:max(calc(20*var(--u)),calc((100vw - 430px)/2 + 20*var(--u)))}
 .nav{transition:opacity .35s ease,translate .35s ease}
 body.bar-off .nav{opacity:0;translate:0 14px;pointer-events:none}
+/* ajustes finos de portadas */
+.nw{flex:0 0 calc(208*var(--u))}
+.nwl{gap:calc(8*var(--u))}
+.nw .th{border-radius:calc(8*var(--u))}
+.nw .th::after{border-radius:calc(8*var(--u));border-color:rgba(255,255,255,.05)}
+.nw .mini{width:calc(20*var(--u));height:calc(28*var(--u));gap:calc(3*var(--u));opacity:.8}
+.nw .mini i{width:calc(3.2*var(--u));height:calc(3.2*var(--u))}
+.nw .th img{opacity:0;transition:opacity .4s ease}
+.nw .th img.ok{opacity:1}
+.noanim .nw .th img{opacity:1;transition:none}
+.sec{margin-top:calc(26*var(--u))}
 </style>
 </head>
 <body>
@@ -760,7 +774,7 @@ async function cargarNoticias(){if(!_db)return;
   if(r.error)throw r.error;NOT=r.data.map(mapN);pintarHome()}catch(e){console.warn('No se pudieron cargar los relatos',e)}}
 // ---- portada ----
 const heroHTML=(h,i)=>`<article class="hero h${i}"><img src="${h.img}" alt="${esc(h.t)}" draggable="false"><button class="mini" aria-label="Más opciones" data-id="h${i}">${PUNTOS}</button><img class="hlogo" src="${h.logo}" alt="${esc(h.t)}" draggable="false"><p class="meta">${esc(h.m)}</p><button class="btn-ver" type="button">${PLAY}<span>Ver ahora</span></button></article>`;
-const card=(n,rk,txt)=>{const th=`<div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false">`:''}${rk?'':`<button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button>`}</div>`;
+const card=(n,rk,txt)=>{const th=`<div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false" onload="this.classList.add('ok')">`:''}${rk?'':`<button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button>`}</div>`;
  return rk?`<article class="nw tp" data-nid="${n.id}"><span class="rk">${rk}</span>${th}</article>`:`<article class="nw" data-nid="${n.id}">${th}${txt?`<h3 class="titular">${esc(n.t)}</h3><p class="meta">${esc(n.d)}</p>`:''}</article>`};
 const ordenSec=(arr,k)=>arr.filter(n=>n.sec.includes(k)).sort((a,b)=>{const x=a.ord&&a.ord[k],y=b.ord&&b.ord[k],hx=x!=null,hy=y!=null;
  if(hx&&hy&&x!==y)return x-y;if(hx!==hy)return hx?1:-1;return b.f-a.f});
@@ -768,9 +782,10 @@ const SEG_T='Seguir leyendo';
 const visibles=()=>{const oc=CFG.ocultas||[];return NOT.filter(n=>!oc.includes(n.id))};
 function pintarSecs(){const v=visibles(),sc=$('secs'),h0=sc.offsetHeight;
  const vis=(CFG.vistos||[]).map(id=>v.find(x=>x.id===id)).filter(Boolean).slice(0,20);
- const seg=vis.length?`<section class="seccion"><h2 class="sec">${SEG_T}</h2><div class="nwl">${vis.map(x=>card(x,0,1)).join('')}</div></section>`:'';
- sc.innerHTML=seg+SECC.map(([k,t])=>{const l=ordenSec(v,k).slice(0,k==='top10'?10:20);if(!l.length)return'';
-  return`<section class="seccion"><h2 class="sec">${k==='esta_semana'?'<span class="new">New</span>':''}${k==='top10'?TOPB:''}${t}</h2><div class="nwl">${l.map((x,i)=>card(x,k==='top10'?i+1:0)).join('')}</div></section>`}).join('');
+ const seg=vis.length?`<section class="seccion seg"><h2 class="sec">${SEG_T}</h2><div class="nwl">${vis.map(x=>card(x,0,1)).join('')}</div></section>`:'';
+ sc.innerHTML=SECC.map(([k,t])=>{const l=ordenSec(v,k).slice(0,k==='top10'?10:20);if(!l.length)return k==='peak'?seg:'';
+  return`<section class="seccion"><h2 class="sec">${k==='esta_semana'?'<span class="new">New</span>':''}${k==='top10'?TOPB:''}${t}</h2><div class="nwl">${l.map((x,i)=>card(x,k==='top10'?i+1:0)).join('')}</div></section>`+(k==='peak'?seg:'')}).join('');
+ sc.querySelectorAll('.nw .th img').forEach(i=>{if(i.complete)i.classList.add('ok')});
  const d=sc.offsetHeight-h0;if(d&&scrollY>0)scrollBy(0,d)}
 function pintarHome(){const v=visibles(),oc=CFG.ocultas||[],hs=HERO.map((h,i)=>[h,i]).filter(x=>!oc.includes('h'+x[1]));
  pista.innerHTML=hs.map(x=>heroHTML(x[0],x[1])).join('');cont.hidden=dots.hidden=!hs.length;montar();
@@ -786,14 +801,15 @@ const fila=n=>`<article class="rs" data-nid="${n.id}"><div class="th">${n.img?`<
 function buscar(v){const tk=norm2(v.trim()).split(/\s+/).filter(Boolean);return NOT.filter(n=>tk.every(t=>n.hay.includes(t)))}
 // ---- página de la noticia ----
 const pintarSv=()=>{const g=guard.includes(ntId);$('ntSv').classList.toggle('on',g);$('ntSv').setAttribute('aria-label',g?'Quitar de la lista':'Guardar en una lista')};
+let vT=0;
 function marcarVisto(id){const p=P();if(!p||REST||!NOT.some(x=>x.id===id))return;const l=CFG.vistos||[];if(l[0]===id)return;CFG.vistos=[id,...l.filter(x=>x!==id)].slice(0,20);saveP(p);pintarSecs()}
-function abrirNoticia(id){const n=NOT.find(x=>x.id===id)||ADMLIST.find(x=>x.id===id);if(!n)return;ntId=id;bump('ver');marcarVisto(id);
+function abrirNoticia(id){const n=NOT.find(x=>x.id===id)||ADMLIST.find(x=>x.id===id);if(!n)return;ntId=id;bump('ver');clearTimeout(vT);vT=setTimeout(()=>{if(ntId===id&&!$('noticia').hidden)marcarVisto(id)},60000);
  $('ntImg').src=n.img;$('ntFecha').textContent=fmtFecha(n.f);$('ntT').textContent=n.t;$('ntD').textContent=n.d;$('ntX').textContent='Cargando…';pintarSv();
  $('noticia').hidden=false;$('ntScroll').scrollTop=0;
  if(!REST)try{history.pushState({nt:1},'')}catch(e){}
  guardarEstado();
  _db.from('noticias').select('texto').eq('id',id).maybeSingle().then(r=>{if(ntId===id)$('ntX').textContent=r.data?r.data.texto:'No se pudo cargar el texto.'}).catch(()=>{if(ntId===id)$('ntX').textContent='No se pudo cargar el texto.'})}
-function cerrarNoticia(pop){if($('noticia').hidden)return;$('noticia').hidden=true;ntId=null;guardarEstado();if(!pop){try{if(history.state&&history.state.nt)history.back()}catch(e){}}}
+function cerrarNoticia(pop){if($('noticia').hidden)return;clearTimeout(vT);$('noticia').hidden=true;ntId=null;guardarEstado();if(!pop){try{if(history.state&&history.state.nt)history.back()}catch(e){}}}
 addEventListener('popstate',()=>cerrarNoticia(true));
 $('ntBack').onclick=()=>cerrarNoticia();
 $('ntSv').onclick=()=>{if(!ntId)return;const g=guard.includes(ntId);guard=g?guard.filter(x=>x!==ntId):[...guard,ntId];guardado(g);pintarSv()};
