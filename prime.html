@@ -402,9 +402,41 @@ body.bar-off .nav{opacity:0;translate:0 14px;pointer-events:none}
 .nw .th::after{content:none;display:none;border:0}
 .nw .mini{right:calc(6*var(--u));top:calc(6*var(--u))}
 .sec{margin-top:calc(40*var(--u))}
+/* ===== página del relato: ficha ===== */
+.nt-img::after{background:linear-gradient(to top,#000 0,transparent 16%)}
+.nt-body{margin-top:0;padding:calc(18*var(--u)) calc(18*var(--u)) calc(90*var(--u))}
+.nt-body h1{font-weight:400;font-size:calc(27*var(--u));line-height:1.2;letter-spacing:-.2px;margin-bottom:calc(14*var(--u))}
+.nt-rt{display:flex;align-items:center;gap:calc(16*var(--u));margin-bottom:calc(14*var(--u))}
+.rt-i{display:flex;align-items:center;gap:calc(6*var(--u));font-size:calc(13.5*var(--u))}
+.rt-i b{font-weight:600}
+.rt-i svg{width:calc(19*var(--u));height:calc(19*var(--u))}
+.rt-i.dis svg,.nt-vb.dis.on svg{fill:#ff4d4d}
+.rt-i.like svg,.nt-vb.like.on svg{fill:#ffc400}
+.nt-rt small{display:block;margin:0 0 0 auto;font-size:calc(11.5*var(--u));color:#8a8a8a}
+.nt-d{border-bottom:0;padding-bottom:0;margin-bottom:calc(20*var(--u));font-size:calc(14*var(--u));line-height:1.45;color:#d9d9d9;font-weight:400}
+.nt-act{display:flex;gap:calc(10*var(--u));margin-bottom:calc(28*var(--u))}
+.nt-act button{height:calc(44*var(--u));border-radius:calc(6*var(--u));background:#222;display:flex;align-items:center;justify-content:center;gap:calc(8*var(--u));font-size:calc(14.5*var(--u));font-weight:500;color:#fff}
+.nt-sbtn{flex:1}
+.nt-vb{width:calc(54*var(--u))}
+.nt-sbtn svg{width:calc(20*var(--u));height:calc(20*var(--u));fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}
+.nt-sbtn.on svg{fill:#ffd400;stroke:#ffd400}
+.nt-vb svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:#9a9a9a}
+.nt-vb.on.like{background:rgba(255,196,0,.14)}
+.nt-vb.on.dis{background:rgba(255,77,77,.14)}
+.nt-vb.on svg{animation:bm .5s var(--pop)}
+.nt-more{margin-top:calc(44*var(--u))}
+.nt-more h3{font-weight:500;font-size:calc(15*var(--u));padding-bottom:calc(9*var(--u));border-bottom:1px solid #262626;margin-bottom:calc(14*var(--u))}
+.nt-more h3 span{position:relative;display:inline-block}
+.nt-more h3 span::after{content:"";position:absolute;left:0;right:0;bottom:calc(-10*var(--u) - 1px);height:calc(2.5*var(--u));background:#ffd400}
+.nt-rg{display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u)) calc(10*var(--u))}
+.rc{cursor:pointer;min-width:0}
+.rc .th{position:relative;aspect-ratio:16/9;border-radius:calc(12*var(--u));overflow:hidden;background:linear-gradient(135deg,#151515 0,#000 65%)}
+.rc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.rc p{margin-top:calc(7*var(--u));font-size:calc(12.5*var(--u));font-weight:500;color:#e6e6e6;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="mk-crack"><rect width="24" height="24" fill="#fff"/><path d="M13.2 2.4L10.4 8.4 13.8 11.2 10.6 15.6 12.4 22" fill="none" stroke="#000" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></mask><symbol id="i-like" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol><symbol id="i-dis" viewBox="0 0 24 24"><path mask="url(#mk-crack)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol></defs></svg>
 <div id="splash" aria-label="Cargando" role="status">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD400"/><stop offset="1" stop-color="#FFB300"/></linearGradient><radialGradient id="spbub" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity=".07"/><stop offset=".7" stop-color="#9fd8ff" stop-opacity=".07"/><stop offset=".92" stop-color="#ff9fe0" stop-opacity=".28"/><stop offset="1" stop-color="#9fffe8" stop-opacity=".45"/></radialGradient></defs></svg>
   <div class="sp-scene">
@@ -450,9 +482,8 @@ body.bar-off .nav{opacity:0;translate:0 14px;pointer-events:none}
   <p class="vacio-home" id="homeVacio" hidden>Todavía no hay relatos publicados.</p>
 </main>
 <section id="panel" hidden></section>
-<section id="noticia" hidden aria-label="Relato"><div class="nt-scroll" id="ntScroll"><div class="nt-img"><img id="ntImg" alt=""></div><div class="nt-body"><small id="ntFecha"></small><h1 id="ntT"></h1><p class="nt-d" id="ntD"></p><div class="nt-x" id="ntX"></div></div></div>
-  <button type="button" class="nt-b nt-back" id="ntBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button type="button" class="nt-b nt-sv" id="ntSv" aria-label="Guardar en una lista"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v12.6c0 .8-.9 1.2-1.5.8L12 16.3l-4.5 3.1c-.6.4-1.5 0-1.5-.8V6a2 2 0 0 1 2-2z"/></svg></button></section>
+<section id="noticia" hidden aria-label="Relato"><div class="nt-scroll" id="ntScroll"><div class="nt-img"><img id="ntImg" alt=""></div><div class="nt-body"><h1 id="ntT"></h1><div class="nt-rt"><span class="rt-i dis" title="No les gustó"><svg viewBox="0 0 24 24"><use href="#i-dis"/></svg><b id="ntPd">–</b></span><span class="rt-i like" title="Les gustó"><svg viewBox="0 0 24 24"><use href="#i-like"/></svg><b id="ntPl">–</b></span><small id="ntFecha"></small></div><p class="nt-d" id="ntD"></p><div class="nt-act"><button type="button" class="nt-sv nt-sbtn" id="ntSv" aria-label="Guardar en una lista"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 0 1 2 2v12.6c0 .8-.9 1.2-1.5.8L12 16.3l-4.5 3.1c-.6.4-1.5 0-1.5-.8V6a2 2 0 0 1 2-2z"/></svg><span id="ntSvT">Mi lista</span></button><button type="button" class="nt-vb like" id="ntVl" aria-label="Me gustó"><svg viewBox="0 0 24 24"><use href="#i-like"/></svg></button><button type="button" class="nt-vb dis" id="ntVd" aria-label="No me gustó"><svg viewBox="0 0 24 24"><use href="#i-dis"/></svg></button></div><div class="nt-x" id="ntX"></div><div class="nt-more"><h3><span>Más relatos</span></h3><div class="nt-rg" id="ntRec"></div></div></div></div>
+  <button type="button" class="nt-b nt-back" id="ntBack" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></section>
 <section id="adm" hidden aria-label="Administrador"><button type="button" class="ad-back" id="adBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Volver</button><div class="pp" id="adBody"></div></section>
 <div id="secM" hidden><div class="am"><div class="am-t">¿En qué sección se sube?</div><div class="am-s">Puedes elegir más de una.</div><div class="ad-chips" id="secChips"></div><button type="button" class="pp-btn blk go" id="secOk">Subir relato</button><button type="button" class="am-c" id="secNo">Cancelar</button></div></div>
 <nav class="nav" aria-label="Navegación">
@@ -808,23 +839,43 @@ const esNueva=d=>(Date.now()-d.getTime())<7*864e5;
 const fila=n=>`<article class="rs" data-nid="${n.id}"><div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false">`:''}</div><div class="rt"><b>${esc(n.t)}</b><small>${esc(n.d)}</small></div><button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button></article>`;
 function buscar(v){const tk=norm2(v.trim()).split(/\s+/).filter(Boolean);return NOT.filter(n=>tk.every(t=>n.hay.includes(t)))}
 // ---- página de la noticia ----
-const pintarSv=()=>{const g=guard.includes(ntId);$('ntSv').classList.toggle('on',g);$('ntSv').setAttribute('aria-label',g?'Quitar de la lista':'Guardar en una lista')};
+const pintarSv=()=>{const g=guard.includes(ntId);$('ntSv').classList.toggle('on',g);$('ntSvT').textContent=g?'Guardado':'Mi lista';$('ntSv').setAttribute('aria-label',g?'Quitar de la lista':'Guardar en una lista')};
+// ---- votos (me gusta / no me gusta) ----
+// Tabla opcional para sumar votos de todos los perfiles:
+// create table votos_relatos(noticia_id text,perfil_id text,voto smallint,primary key(noticia_id,perfil_id));
+let VT={l:0,d:0,mi:0},VOK=true;
+const pctTxt=(n,t)=>t?Math.round(n*100/t)+'%':'–';
+function pintarVotos(){const t=VT.l+VT.d;$('ntPd').textContent=pctTxt(VT.d,t);$('ntPl').textContent=pctTxt(VT.l,t);$('ntVl').classList.toggle('on',VT.mi===1);$('ntVd').classList.toggle('on',VT.mi===-1)}
+async function cargarVotos(id){const loc=(CFG.votos&&CFG.votos[id])||0;VT={l:loc===1?1:0,d:loc===-1?1:0,mi:loc};pintarVotos();
+ if(!_db||!VOK)return;
+ try{const r=await _db.from('votos_relatos').select('voto').eq('noticia_id',String(id)).limit(100000);if(r.error)throw r.error;if(ntId!==id)return;
+  VT.l=r.data.filter(x=>x.voto===1).length;VT.d=r.data.filter(x=>x.voto===-1).length;VT.mi=loc;pintarVotos()}
+ catch(e){VOK=false;console.warn('Votos solo locales (falta la tabla votos_relatos)',e)}}
+function votar(v){const p=P();if(!ntId||!p||REST)return;const id=ntId,vo=CFG.votos||(CFG.votos={}),prev=vo[id]||0,nv=prev===v?0:v;
+ if(prev===1)VT.l--;if(prev===-1)VT.d--;if(nv===1)VT.l++;if(nv===-1)VT.d++;VT.mi=nv;
+ if(nv)vo[id]=nv;else delete vo[id];saveP(p);pintarVotos();
+ if(_db&&VOK){const q=nv?_db.from('votos_relatos').upsert({noticia_id:String(id),perfil_id:String(p.id),voto:nv},{onConflict:'noticia_id,perfil_id'}):_db.from('votos_relatos').delete().eq('noticia_id',String(id)).eq('perfil_id',String(p.id));
+  Promise.resolve(q).then(r=>{if(r&&r.error)throw r.error}).catch(e=>{VOK=false;console.warn('No se pudo guardar el voto en la tabla',e)})}}
+function pintarRec(id){const a=visibles().filter(x=>x.id!==id);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+ $('ntRec').innerHTML=a.slice(0,6).map(n=>`<article class="rc" data-nid="${n.id}"><div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false">`:''}</div><p>${esc(n.t)}</p></article>`).join('');
+ $('ntRec').parentNode.hidden=!a.length}
 let vT=0;
 function marcarVisto(id){const p=P();if(!p||REST||!NOT.some(x=>x.id===id))return;const l=CFG.vistos||[];if(l[0]===id)return;CFG.vistos=[id,...l.filter(x=>x!==id)].slice(0,20);saveP(p);pintarSecs()}
 function abrirNoticia(id){const n=NOT.find(x=>x.id===id)||ADMLIST.find(x=>x.id===id);if(!n)return;ntId=id;bump('ver');clearTimeout(vT);vT=setTimeout(()=>{if(ntId===id&&!$('noticia').hidden)marcarVisto(id)},60000);
- $('ntImg').src=n.img;$('ntFecha').textContent=fmtFecha(n.f);$('ntT').textContent=n.t;$('ntD').textContent=n.d;$('ntX').textContent='Cargando…';pintarSv();
+ $('ntImg').src=n.img;$('ntFecha').textContent=fmtFecha(n.f);$('ntT').textContent=n.t;$('ntD').textContent=n.d;$('ntX').textContent='Cargando…';pintarSv();pintarRec(id);cargarVotos(id);
  $('noticia').hidden=false;$('ntScroll').scrollTop=0;
- if(!REST)try{history.pushState({nt:1},'')}catch(e){}
+ if(!REST)try{history.state&&history.state.nt?history.replaceState({nt:1},''):history.pushState({nt:1},'')}catch(e){}
  guardarEstado();
  _db.from('noticias').select('texto').eq('id',id).maybeSingle().then(r=>{if(ntId===id)$('ntX').textContent=r.data?r.data.texto:'No se pudo cargar el texto.'}).catch(()=>{if(ntId===id)$('ntX').textContent='No se pudo cargar el texto.'})}
 function cerrarNoticia(pop){if($('noticia').hidden)return;clearTimeout(vT);$('noticia').hidden=true;ntId=null;guardarEstado();if(!pop){try{if(history.state&&history.state.nt)history.back()}catch(e){}}}
 addEventListener('popstate',()=>cerrarNoticia(true));
 $('ntBack').onclick=()=>cerrarNoticia();
+$('ntVl').onclick=()=>votar(1);$('ntVd').onclick=()=>votar(-1);
 $('ntSv').onclick=()=>{if(!ntId)return;const g=guard.includes(ntId);guard=g?guard.filter(x=>x!==ntId):[...guard,ntId];guardado(g);pintarSv()};
 document.addEventListener('click',e=>{
  const b=e.target.closest('.btn-ver');if(b){abrirNoticia(b.dataset.nid);return}
  if(e.target.closest('.mini'))return;
- const c=e.target.closest('.nw,.rs');if(c)abrirNoticia(c.dataset.nid)});
+ const c=e.target.closest('.nw,.rs,.rc');if(c)abrirNoticia(c.dataset.nid)});
 $('navInicio').addEventListener('click',()=>cargarNoticias());
 setInterval(()=>{if(document.visibilityState==='visible')cargarNoticias()},120000);
 // ===== ADMINISTRADOR: crear y administrar noticias =====
