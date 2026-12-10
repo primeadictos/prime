@@ -530,6 +530,12 @@ body.bar-off .nav{opacity:0;translate:0 14px;pointer-events:none}
 #comDel #comSi{background:#ffc400;color:#000}
 @keyframes comFade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#com *,#comDel{animation:none!important;transition:none!important}}
+.cm.hijo{border-left:0}
+.com-h i{background:#3a3a3a}
+.verif{display:inline-block;vertical-align:middle;margin-left:calc(3*var(--u))}.verif svg{display:block;width:calc(14*var(--u));height:calc(14*var(--u))}
+#navNotif.nuevo::before{content:"";position:absolute;top:calc(9*var(--u));right:calc(11*var(--u));width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:#38bdf8;border:2px solid #000}
+.nf{display:flex;gap:calc(10*var(--u));width:100%;text-align:left;padding:calc(11*var(--u));margin-bottom:calc(8*var(--u));border-radius:calc(6*var(--u));background:#181818;font-size:calc(12.5*var(--u))}
+.nf.sin{background:#102833}.nf img{width:calc(38*var(--u));height:calc(38*var(--u));border-radius:calc(8*var(--u))}.nf div{min-width:0}.nf span{color:#999}.nf p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -662,7 +668,7 @@ function guardarEstado(){try{const dentro=per.classList.contains('fuera')&&P(),o
 let sT=0;addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(guardarEstado,150)},{passive:true});
 function abrir(id,html,fn){act(id);panel.innerHTML=html;panel.hidden=false;if(fn)fn()}
 $('navInicio').onclick=()=>{act('navInicio');panel.hidden=true;scrollTo({top:0,behavior:'smooth'})};
-$('navNotif').onclick=()=>abrir('navNotif','<h2>Notificaciones</h2><p class="vacio">'+(CFG.notif?'No tienes notificaciones nuevas.':'Las notificaciones están desactivadas. Puedes activarlas desde tu perfil.')+'</p>');
+$('navNotif').onclick=()=>abrir('navNotif','<h2>Notificaciones</h2><div id="nots"></div>',()=>pintarNots());
 $('navLupa').onclick=()=>abrir('navLupa','<h2>Buscar</h2><input id="q" type="search" placeholder="Buscar relatos" autocomplete="off"><div id="res"></div>',()=>{
  const q=$('q'),res=$('res'),f=()=>{if(!q.value.trim()){res.innerHTML='';return}const r=buscar(q.value);res.innerHTML=r.length?r.map(fila).join(''):'<p class="vacio">Sin resultados.</p>'};
  q.oninput=f;f();q.focus()});
@@ -963,14 +969,25 @@ function setTexto(t,todo){TXT=t||'';const x=$('ntX');x.textContent=TXT;if($('not
  if(todo){x.append(' ',b);return}
  let a=0,z=TXT.length;while(a<z){const c=(a+z+1)>>1;x.textContent=TXT.slice(0,c)+'… ';x.append(b);if(x.scrollHeight<=max)a=c;else z=c-1}
  x.textContent=TXT.slice(0,a).trimEnd()+'… ';x.append(b)}
-let CL=[],CR=null,CIMG='',abiertos=new Set();
+function insignia(){const i=el('i','verif');i.innerHTML='<svg viewBox="0 0 24 24" role="img" aria-label="Verificado"><polygon points="23.0,12.0 20.7,14.8 20.9,18.5 17.4,19.4 15.4,22.5 12.0,21.2 8.6,22.5 6.6,19.4 3.1,18.5 3.3,14.8 1.0,12.0 3.3,9.2 3.1,5.5 6.6,4.6 8.6,1.5 12.0,2.8 15.4,1.5 17.4,4.6 20.9,5.5 20.7,9.2" fill="#e8b923" stroke="#e8b923" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';return i}
+async function pedirNots(){const p=P();if(!_db||!p||!CFG.notif)return[];const r=await _db.rpc('mis_respuestas',{pid:String(p.id)});if(r.error)throw r.error;return P()===p?r.data:[]}
+async function checarNots(){try{const d=await pedirNots(),v=+CFG.notVisto||0;$('navNotif').classList.toggle('nuevo',d.some(x=>+x.id>v))}catch(e){}}
+async function pintarNots(){const c=$('nots');if(!c)return;if(!CFG.notif){c.append(el('p','vacio','Las notificaciones están desactivadas. Puedes activarlas desde tu perfil.'));return}
+ c.append(el('p','vacio','Cargando…'));try{const d=await pedirNots();c.textContent='';if(!d.length){c.append(el('p','vacio','No tienes notificaciones nuevas.'));return}
+  const v=+CFG.notVisto||0;d.forEach(x=>{const b=el('button','nf'+(+x.id>v?' sin':'')),a=el('img'),t=el('div'),h=el('div');a.src=avImg(x.av);a.alt='';h.append(el('b','',x.nombre));if(x.autor)h.append(insignia());h.append(el('span','',' respondió tu comentario · '+hace(x.creado)));t.append(h,el('p','',x.texto));b.append(a,t);
+   b.onclick=()=>{const n=NOT.find(y=>String(y.id)===x.noticia_id);if(!n)return;abrirNoticia(n.id);$('ntCom').click();abiertos.add(x.padre)};c.append(b)});
+  CFG.notVisto=Math.max(v,...d.map(x=>+x.id));saveP();$('navNotif').classList.remove('nuevo')}
+ catch(e){c.textContent='';c.append(el('p','vacio','No se pudieron cargar las notificaciones.'))}}
+new MutationObserver(()=>{$('navNotif').classList.remove('nuevo');setTimeout(checarNots,300)}).observe($('perfiles'),{attributes:true,attributeFilter:['class']});
+setInterval(()=>{if(document.visibilityState==='visible'&&$('perfiles').classList.contains('fuera'))checarNots()},20000);setTimeout(checarNots,2500);
+let CL=[],CRA=null,CR=null,CIMG='',abiertos=new Set();
 const hace=f=>{const m=Math.max(1,(Date.now()-new Date(f))/60000|0);return m<60?m+' min':m<1440?(m/60|0)+' h':m<10080?(m/1440|0)+' d':(m/10080|0)+' sem'};
 const avImg=a=>(PERF[a]||PERF[0]).img;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function filaCom(c,hijo){const d=el('div','cm'+(hijo?' hijo':'')),a=el('img','cm-av'+(c.autor?' aut':'')),m=el('div','cm-m'),h=el('div','cm-h'),ac=el('div','cm-a'),r=el('button','','Responder'),l=el('button','cm-l'+(c.mio?' on':''));
- a.src=avImg(c.av);a.alt='';h.append(el('b','',c.nombre),el('span','',' '+hace(c.creado)+(c.autor?' • Autor':'')));m.append(h);
+ a.src=avImg(c.av);a.alt='';h.append(el('b','',c.nombre));if(c.autor)h.append(insignia());h.append(el('span','',' '+hace(c.creado)+(c.autor?' • Admin':'')));m.append(h);
  if(c.texto)m.append(el('p','',c.texto));if(c.imagen&&c.imagen.startsWith('data:image/')){const i=el('img','cm-img');i.src=c.imagen;i.alt='Imagen adjunta';m.append(i)}
- r.onclick=()=>{CR=c.padre||c.id;$('comI').value='@'+c.nombre+' ';$('comI').focus();$('comOk').disabled=false};
+ r.onclick=()=>{CR=c.padre||c.id;CRA=c.id;$('comI').value='@'+c.nombre+' ';$('comI').focus();$('comOk').disabled=false};
  ac.append(r);m.append(ac);
  const ci=el('img');ci.src=document.querySelector('.nt-rt img.up').src;ci.alt='';l.append(ci);l.setAttribute('aria-label','Me gusta');l.append(el('span','',+c.likes||''));
  l.onclick=async()=>{const p=P();if(!p||REST||l.disabled)return;l.disabled=true;const t=_db.from('comentario_likes'),q=await(c.mio?t.delete().eq('comentario_id',c.id).eq('perfil_id',String(p.id)):t.insert({comentario_id:c.id,perfil_id:String(p.id)}));
@@ -990,8 +1007,8 @@ $('comSi').onclick=async()=>{if(!BOR||REST)return;const{c,d}=BOR,p=P();cerrarDel
  $('comL').querySelectorAll('.cm').forEach(f=>{if(fuera.includes(f.dataset.id)){f.style.height=f.offsetHeight+'px';void f.offsetHeight;f.classList.add('adios')}});
  setTimeout(()=>{CL=CL.filter(x=>!fuera.includes(String(x.id)));if(CR===c.id)CR=null;pintarCom()},450)};
 function pintarCom(){const L=$('comL'),y=L.scrollTop,top=CL.filter(c=>!c.padre);$('comN').textContent=CL.length||'';L.textContent=top.length?'':'Aún no hay comentarios. Sé el primero.';
- top.forEach(c=>{L.append(filaCom(c));const h=CL.filter(x=>x.padre===c.id).reverse(),ab=abiertos.has(c.id);(ab?h:h.slice(0,1)).forEach(x=>L.append(filaCom(x,1)));
-  const n=h.length-1;if(n>0&&!ab){const b=el('button','cm-mas','Ver '+n+(n===1?' respuesta más':' respuestas más'));b.onclick=()=>{abiertos.add(c.id);pintarCom()};L.append(b)}});L.scrollTop=y}
+ top.forEach(c=>{L.append(filaCom(c));const h=CL.filter(x=>x.padre===c.id).reverse(),ab=abiertos.has(c.id),n=h.length;if(!n)return;
+  const b=el('button','cm-mas',ab?'Ocultar respuestas':'Ver '+n+(n===1?' respuesta':' respuestas'));b.onclick=()=>{ab?abiertos.delete(c.id):abiertos.add(c.id);pintarCom()};L.append(b);if(ab)h.forEach(x=>L.append(filaCom(x,1)))});L.scrollTop=y}
 async function verCom(){const id=ntId,p=P();try{const r=await _db.rpc('ver_comentarios_v3',{nid:String(id),pid:p?String(p.id):''});if(r.error)throw r.error;if(ntId!==id)return;CL=r.data;pintarCom()}
  catch(e){$('comL').textContent='No se pudieron cargar los comentarios.'}}
 function limpiarCom(){CR=null;CIMG='';$('comI').value='';$('comOk').disabled=true;cerrarDel();$('comE').textContent=''}
@@ -1006,7 +1023,7 @@ $('comI').oninput=()=>{$('comOk').disabled=!$('comI').value.trim()};
 $('comI').onkeydown=e=>{if(e.key==='Enter')$('comOk').click()};
 $('com').querySelector('.com-emo').onclick=e=>{const b=e.target.closest('button');if(b){$('comI').value=($('comI').value+' '+b.textContent).trim();$('comI').oninput()}};
 $('comOk').onclick=async()=>{const p=P(),t=$('comI').value.trim(),b=$('comOk');if((!t&&!CIMG)||!p||!ntId||REST||b.disabled)return;b.disabled=true;
- try{const r=await _db.from('comentarios_relatos').insert({noticia_id:String(ntId),perfil_id:String(p.id),texto:t,padre:CR,imagen:CIMG||null});if(r.error)throw r.error;if(CR)abiertos.add(CR);limpiarCom();await verCom()}
+ try{const r=await _db.from('comentarios_relatos').insert({noticia_id:String(ntId),perfil_id:String(p.id),texto:t,padre:CR,responde_a:CR?CRA:null,imagen:CIMG||null});if(r.error)throw r.error;if(CR)abiertos.add(CR);limpiarCom();await verCom()}
  catch(e){$('comE').textContent='No se pudo publicar. Inténtalo de nuevo.'}b.disabled=!$('comI').value.trim()};
 function marcarVisto(id){const p=P();if(!p||REST||!NOT.some(x=>x.id===id))return;const l=CFG.vistos||[];if(l[0]===id)return;CFG.vistos=[id,...l.filter(x=>x!==id)].slice(0,20);saveP(p);pintarSecs()}
 function abrirNoticia(id){const n=NOT.find(x=>x.id===id)||ADMLIST.find(x=>x.id===id);if(!n)return;ntId=id;bump('ver');clearTimeout(vT);vT=setTimeout(()=>{if(ntId===id&&!$('noticia').hidden)marcarVisto(id)},60000);
