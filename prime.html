@@ -234,7 +234,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!importan
 .nw .rk{position:relative;z-index:1;flex:none;margin-right:calc(-6*var(--u));padding:0 calc(10*var(--u)) 0 calc(4*var(--u));transform:translateY(calc(5*var(--u)));font-size:calc(104*var(--u));font-weight:700;font-style:italic;letter-spacing:calc(-4*var(--u));line-height:1;background:linear-gradient(115deg,#fff 15%,#1d2d34 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .nw{cursor:pointer}
 .nw .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero .meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 calc(30*var(--u))}
+.hero .meta{color:#fff;opacity:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 calc(30*var(--u))}
 .vacio-home{margin:calc(60*var(--u)) calc(30*var(--u));color:#888;font-size:calc(13*var(--u));text-align:center;line-height:1.5}
 .rs{display:flex;align-items:center;gap:calc(9*var(--u));padding:0;margin-bottom:calc(10*var(--u));cursor:pointer}
 .rs .th{position:relative;flex:none;width:calc(138*var(--u));aspect-ratio:16/9;border-radius:calc(2*var(--u));overflow:hidden;background:linear-gradient(135deg,#1d2d34 0,#000 65%)}
@@ -1057,7 +1057,11 @@ $('ntBack').onclick=()=>cerrarNoticia();
 $('ntVl').onclick=()=>votar(1);$('ntVd').onclick=()=>votar(-1);
 $('ntSv').onclick=()=>{if(!ntId)return;const g=guard.includes(ntId);guard=g?guard.filter(x=>x!==ntId):[...guard,ntId];guardado(g);pintarSv()};
 document.addEventListener('click',e=>{
- const b=e.target.closest('.btn-ver');if(b){const t=(b.closest('.hero')?.querySelector('img').alt||'').toLowerCase(),k=['specimens','escarlata'].find(x=>t.includes(x)),n=k&&NOT.find(x=>x.t.toLowerCase().includes(k));abrirNoticia(n?n.id:b.dataset.nid);return}
+ const b=e.target.closest('.btn-ver');if(b){const t=(b.closest('.hero')?.querySelector('img').alt||'').toLowerCase(),
+  claves=t.includes('specimens')?['specimen','ingridbull']:t.includes('escarlata')?['escarlata']:null,
+  junto=x=>norm2(x).replace(/[^a-z0-9]/g,''),tiene=x=>claves.some(k=>junto(x).includes(k)),
+  n=claves&&(NOT.find(x=>tiene(x.t))||NOT.find(x=>tiene(x.d)));
+  if(n)abrirNoticia(n.id);return}
  if(e.target.closest('.mini'))return;
  const c=e.target.closest('.nw,.rs,.rc');if(c)abrirNoticia(c.dataset.nid)});
 $('navInicio').addEventListener('click',()=>cargarNoticias());
