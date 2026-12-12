@@ -32,7 +32,7 @@ button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer
 .arr .hero{transition:none}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#000 0,rgba(0,0,0,.96) 22%,rgba(0,0,0,.72) 36%,rgba(0,0,0,.25) 52%,transparent 66%)}
-.hero::after,.nw .th::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;border:calc(1.5*var(--u)) solid rgba(255,255,255,.13);pointer-events:none}
+.nw .th::after{content:"";position:absolute;inset:0;z-index:6;border-radius:inherit;border:calc(1.5*var(--u)) solid rgba(255,255,255,.13);pointer-events:none}
 .titular{font-family:'Poppins',sans-serif;font-weight:600;text-transform:uppercase}
 .hero .hlogo{position:absolute;z-index:2;inset:auto auto calc(88*var(--u)) 50%;object-fit:contain;transform:translateX(-50%);width:auto;height:auto;max-height:calc(64*var(--u));max-width:72%;display:block;pointer-events:none;-webkit-user-drag:none}
 .meta{font-weight:400;color:#888;white-space:nowrap}
@@ -933,7 +933,7 @@ async function cargarNoticias(){if(!_db)return;
   let r=await q();if(r.error&&HASORD){HASORD=false;r=await q()}
   if(r.error)throw r.error;NOT=r.data.map(mapN);pintarHome()}catch(e){console.warn('No se pudieron cargar los relatos',e)}}
 // ---- portada ----
-const heroHTML=(h,i)=>`<article class="hero h${i}"><img src="${h.img}" alt="${esc(h.t)}" draggable="false"><button class="mini" aria-label="Más opciones" data-id="h${i}">${PUNTOS}</button><img class="hlogo" src="${h.logo}" alt="${esc(h.t)}" draggable="false"><p class="meta">${esc(h.m)}</p><button class="btn-ver" type="button">${PLAY}<span>Ver ahora</span></button></article>`;
+const heroHTML=(h,i)=>`<article class="hero h${i}"><img src="${h.img}" alt="${esc(h.t)}" draggable="false"><img class="hlogo" src="${h.logo}" alt="${esc(h.t)}" draggable="false"><p class="meta">${esc(h.m)}</p><button class="btn-ver" type="button">${PLAY}<span>Ver ahora</span></button></article>`;
 const card=(n,rk,txt)=>{const th=`<div class="th">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" draggable="false" onload="this.classList.add('ok')">`:''}${rk?'':`<button class="mini" aria-label="Más opciones" data-id="${n.id}">${PUNTOS}</button>`}</div>`;
  return rk?`<article class="nw tp" data-nid="${n.id}"><span class="rk">${rk}</span>${th}</article>`:`<article class="nw" data-nid="${n.id}">${th}${txt?`<h3 class="titular">${esc(n.t)}</h3><p class="meta">${esc(n.d)}</p>`:''}</article>`};
 const ordenSec=(arr,k)=>arr.filter(n=>n.sec.includes(k)).sort((a,b)=>{const x=a.ord&&a.ord[k],y=b.ord&&b.ord[k],hx=x!=null,hy=y!=null;
@@ -1057,7 +1057,7 @@ $('ntBack').onclick=()=>cerrarNoticia();
 $('ntVl').onclick=()=>votar(1);$('ntVd').onclick=()=>votar(-1);
 $('ntSv').onclick=()=>{if(!ntId)return;const g=guard.includes(ntId);guard=g?guard.filter(x=>x!==ntId):[...guard,ntId];guardado(g);pintarSv()};
 document.addEventListener('click',e=>{
- const b=e.target.closest('.btn-ver');if(b){abrirNoticia(b.dataset.nid);return}
+ const b=e.target.closest('.btn-ver');if(b){const t=(b.closest('.hero')?.querySelector('img').alt||'').toLowerCase(),k=['specimens','escarlata'].find(x=>t.includes(x)),n=k&&NOT.find(x=>x.t.toLowerCase().includes(k));abrirNoticia(n?n.id:b.dataset.nid);return}
  if(e.target.closest('.mini'))return;
  const c=e.target.closest('.nw,.rs,.rc');if(c)abrirNoticia(c.dataset.nid)});
 $('navInicio').addEventListener('click',()=>cargarNoticias());
